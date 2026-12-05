@@ -3,10 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ITALA | خرید طلا | ایتالا</title>
-  <meta name="description" content="قبل از فروش طلا، قیمت ما رو مقایسه کن. خرید طلای دست دوم در زاهدان." />
+  <title>خرید طلای دست دوم در زاهدان | آی‌طلا</title>
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="description" content="آی‌طلا خریدار طلای دست دوم، شکسته و آب‌شده در زاهدان است. نرخ روز خرید طلا را بررسی کنید و ارزش طلای خود را آنلاین محاسبه کنید." />
+  <meta name="theme-color" content="#ffffff" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="خرید طلای دست دوم در زاهدان | آی‌طلا" />
+  <meta property="og:description" content="خرید طلای دست دوم، شکسته و آب‌شده در زاهدان؛ مشاهده نرخ روز و محاسبه ارزش طلا در آی‌طلا." />
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:site_name" content="آی‌طلا" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -19,8 +27,7 @@
               50: '#fdf8ef', 100: '#f9efd9', 200: '#f2dcab', 300: '#e9c574',
               400: '#e0a93c', 500: '#d4af37', 600: '#b8942a', 700: '#967422',
               800: '#7a5e1f', 900: '#664e1d'
-            },
-            cream: '#faf6f0'
+            }
           },
           fontFamily: {
             sans: ['Vazirmatn', 'Inter', 'system-ui', 'sans-serif']
@@ -29,33 +36,95 @@
       }
     }
   </script>
-  <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+  <script defer src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "JewelryStore",
+    "name": "آی‌طلا",
+    "telephone": "+989015043008",
+    "description": "ساعات کاری: ۱۱ تا ۱۳:۳۰ و ۱۴ تا ۲۰:۳۰، به‌جز تعطیلات رسمی.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "طلافروشی رضوان، کوچه حافظ، پاساژ برلیان، واحد ۱۹",
+      "addressLocality": "زاهدان",
+      "addressCountry": "IR"
+    }
+  }
+  </script>
   <style>
-    :root { --bg: #faf6f0; --fg: #1a1a1a; --card: #fff; --border: #e8e0d0; --muted: #6b6560; }
-    .dark { --bg: #0c0c0c; --fg: #f5f0e6; --card: #161616; --border: #2a2a2a; --muted: #a09a90; }
+    :root { --bg: #ffffff; --fg: #24211c; --card: #ffffff; --border: #e8dfd0; --muted: #746d63; --gold: #c49a32; --gold-deep: #8e6b1f; }
+    .dark { --bg: #171613; --fg: #f5f0e6; --card: #211f1a; --border: #39352c; --muted: #b6ad9e; --gold: #dfbd68; --gold-deep: #e5c779; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; font-size: 17.5px; }
     body { background: var(--bg); color: var(--fg); font-family: Vazirmatn, Inter, sans-serif; transition: background .2s, color .2s; }
     .card { background: var(--card); border-color: var(--border); }
     .muted { color: var(--muted); }
+    .gold-button { background: var(--gold); color: #211b0d; box-shadow: 0 6px 18px rgba(151,112,28,.14); }
+    .gold-button:hover { background: var(--gold-deep); color: #fff; }
+    .eyebrow { color: var(--gold-deep); letter-spacing: .02em; }
+    .hero-panel { background: radial-gradient(circle at 85% 10%, rgba(212,175,55,.16), transparent 38%), var(--card); border: 1px solid var(--border); }
+    .pill-header {
+      background: color-mix(in srgb, var(--card) 86%, transparent);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(36, 33, 28, .08);
+    }
+    .dark .pill-header {
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+    }
+    .pill-action-btn {
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 72%, var(--card));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s, border-color .2s, transform .15s;
+    }
+    .pill-action-btn:hover {
+      border-color: var(--gold);
+      background: color-mix(in srgb, var(--gold) 14%, var(--card));
+    }
+    .pill-drawer {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 36px rgba(36, 33, 28, .12);
+    }
+    .dark .pill-drawer {
+      box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+    }
+    .price-card { position: relative; overflow: hidden; }
+    .price-card:before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--gold); opacity: .8; }
+    button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2.5px solid rgba(196,154,50,.55); outline-offset: 2px; }
+    .custom-icon { object-fit: contain; border-radius: .45rem; flex-shrink: 0; }
+    .custom-icon-lg { width: 2.35rem; height: 2.35rem; }
+    .faq-item { border: 1px solid var(--border); background: var(--card); border-radius: 9999px; overflow: hidden; }
+    .faq-item[open] { border-radius: 1.15rem; }
+    .faq-item summary { cursor: pointer; list-style: none; font-weight: 600; padding: 0.95rem 1.15rem; display: flex; align-items: center; justify-content: space-between; gap: 0.85rem; font-size: 0.88rem; border-radius: 9999px; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:after { content: '+'; color: var(--gold-deep); font-size: 1.2rem; line-height: 1; }
+    .faq-item[open] summary:after { content: '−'; }
+    .faq-answer { color: var(--muted); padding: 0 1.15rem 1rem; line-height: 1.85; font-size: 0.88rem; }
+    .chart-empty { min-height: 280px; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    @media (max-width: 640px) {
+      html { font-size: 16px; }
+      body { padding-bottom: 76px; }
+      .hero-title { font-size: clamp(1.85rem, 7vw, 2.35rem); line-height: 1.45; }
+      #chartContainer { height: 265px !important; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
   </style>
 </head>
 <body class="min-h-screen antialiased">
   <!-- Header -->
-  <header class="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-      <a href="#home" class="text-2xl font-bold tracking-tight text-gold-600 dark:text-gold-400" id="brand">ایتالا</a>
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
-        <a href="#price" class="hover:text-gold-600 transition" data-i18n="nav.home">خانه</a>
-        <a href="#calculator" class="hover:text-gold-600 transition" data-i18n="nav.calculator">ماشین‌حساب</a>
-        <a href="#charts" class="hover:text-gold-600 transition" data-i18n="nav.charts">نمودار قیمت</a>
-        <a href="#process" class="hover:text-gold-600 transition" data-i18n="nav.process">فرآیند معامله</a>
-        <a href="#contact" class="hover:text-gold-600 transition" data-i18n="nav.contact">تماس</a>
-      </nav>
-      <div class="flex items-center gap-2">
-        <button id="langBtn" class="rounded-lg px-3 py-1.5 text-sm font-medium hover:bg-gold-100 dark:hover:bg-zinc-800 transition">English</button>
-        <button id="themeBtn" class="rounded-lg p-2 hover:bg-gold-100 dark:hover:bg-zinc-800 transition" aria-label="theme">🌙</button>
-        <a href="tel:09015043008" class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-4 py-2 text-sm font-semibold text-white hover:bg-gold-600 transition">
-          📞 09015043008
-        </a>
+  <header class="sticky top-3 z-50 px-3 sm:px-6">
+    <div class="mx-auto max-w-5xl">
+      <div class="pill-header flex h-14 sm:h-16 items-center justify-between rounded-full px-3 sm:px-4 backdrop-blur-xl">
+        <a href="#price" class="text-right text-lg sm:text-2xl font-extrabold tracking-tight text-[var(--fg)] hover:text-gold-600 dark:hover:text-gold-400 transition" id="brand" aria-label="آی‌طلا؛ صفحه اصلی">آی‌طلا</a>
+        <div class="flex items-center justify-end gap-1.5 sm:gap-2">
+          <button id="themeBtn" type="button" class="pill-action-btn h-[34px] min-w-[68px] px-3 py-1.5 text-xs text-[var(--fg)]" aria-label="تغییر پوسته روشن و تیره">🌙</button>
+          <button id="langBtn" type="button" class="pill-action-btn min-w-[68px] px-3 py-1.5 text-xs font-semibold text-[var(--fg)]">English</button>
+        </div>
       </div>
     </div>
   </header>
@@ -64,84 +133,109 @@
     <!-- Hero / Price -->
     <section id="price" class="py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="text-center mb-10">
-          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3" data-i18n="hero.title">قیمت خرید طلای شما</h1>
-          <p class="muted max-w-xl mx-auto text-lg" data-i18n="tagline">قبل از فروش طلا، قیمت ما رو مقایسه کن.</p>
+        <div class="hero-panel rounded-3xl px-6 py-9 sm:px-12 sm:py-14 text-center mb-8">
+          <p class="eyebrow text-xs sm:text-sm font-semibold mb-2" data-i18n="hero.eyebrow">خرید طلای دست‌دوم و آب‌شده</p>
+          <h1 class="hero-title text-3xl sm:text-4xl font-bold tracking-tight mb-3.5 max-w-3xl mx-auto" data-i18n="hero.title">خرید طلای دست دوم در زاهدان با نرخ شفاف روز</h1>
+          <p class="muted max-w-2xl mx-auto text-sm sm:text-base leading-7" data-i18n="tagline">قیمت خرید را بررسی کنید، ارزش طلای خود را بسنجید و پیش از مراجعه با اطمینان تصمیم بگیرید.</p>
+          <div class="mt-4 flex flex-col sm:flex-row justify-center gap-2.5">
+            <a href="#calculator" class="gold-button rounded-2xl px-7 py-3.5 text-sm sm:text-base font-bold transition" data-i18n="hero.primary">محاسبه ارزش طلای من</a>
+          </div>
         </div>
-        <div class="grid gap-6 sm:grid-cols-2 max-w-3xl mx-auto">
-          <div class="rounded-2xl border card p-6 shadow-sm hover:shadow-md transition">
-            <div class="flex items-center gap-2 mb-4">
-              <span class="text-gold-500">⚖️</span>
-              <h2 class="font-semibold text-lg" data-i18n="price.itala18k">طلای ۱۸ عیار</h2>
+        <div class="grid gap-5 sm:grid-cols-2 max-w-3xl mx-auto">
+          <div class="price-card rounded-2xl border card p-6 sm:p-7 shadow-sm hover:shadow-md transition">
+            <div class="flex items-center gap-2.5 mb-2.5">
+              <img src="./icon/%D8%B7%D9%84%D8%A7%DB%8C%20%DB%B1%DB%B8%20%D8%B9%DB%8C%D8%A7%D8%B1.png" alt="طلای ۱۸ عیار" class="custom-icon custom-icon-lg" />
+              <h2 class="font-semibold text-base sm:text-lg" data-i18n="price.itala18k">نرخ خرید طلای دست دوم ۱۸ عیار</h2>
             </div>
             <div class="flex items-baseline gap-1">
               <span id="price18k" class="text-3xl sm:text-4xl font-bold text-gold-600 dark:text-gold-400">—</span>
-              <span class="muted text-sm" data-i18n="price.unit">تومان / هر گرم</span>
+              <span class="muted text-xs sm:text-sm" data-i18n="price.unit">تومان / هر گرم</span>
             </div>
           </div>
-          <div class="rounded-2xl border card p-6 shadow-sm hover:shadow-md transition">
-            <div class="flex items-center gap-2 mb-4">
-              <span class="text-gold-500">⚖️</span>
-              <h2 class="font-semibold text-lg" data-i18n="price.italaMelted">طلای آب‌شده</h2>
+          <div class="price-card rounded-2xl border card p-6 sm:p-7 shadow-sm hover:shadow-md transition">
+            <div class="flex items-center gap-2.5 mb-2.5">
+              <img src="./icon/%D8%A7%D8%A8%D8%B4%D8%AF%D9%87.webp" alt="طلای آب‌شده" class="custom-icon custom-icon-lg" />
+              <h2 class="font-semibold text-base sm:text-lg" data-i18n="price.italaMelted">نرخ خرید طلای آب‌شده و شمش</h2>
             </div>
             <div class="flex items-baseline gap-1">
               <span id="priceMelted" class="text-3xl sm:text-4xl font-bold text-gold-600 dark:text-gold-400">—</span>
-              <span class="muted text-sm" data-i18n="price.unit">تومان / هر گرم</span>
+              <span class="muted text-xs sm:text-sm" data-i18n="price.unit">تومان / هر گرم</span>
             </div>
           </div>
         </div>
-        <p class="mt-6 text-center text-sm muted max-w-lg mx-auto" data-i18n="price.note">قیمت نهایی پس از توزین و تعیین عیار در محل معامله مشخص می‌شود.</p>
+        <div class="mt-3.5 flex flex-col items-center gap-1 text-center">
+          <p id="priceUpdated" class="text-xs muted" aria-live="polite" data-i18n="price.loading">در حال دریافت آخرین نرخ...</p>
+          <p class="text-xs muted max-w-xl mx-auto leading-6" data-i18n-html="price.note">نرخ نمایش‌داده‌شده، پیشنهاد خرید <span class="text-rose-500/75 dark:text-rose-400/75 font-medium">یک گرم</span> طلاست</p>
+        </div>
       </div>
     </section>
 
     <!-- Calculator -->
     <section id="calculator" class="py-12 sm:py-16 bg-[var(--card)]/50">
       <div class="mx-auto max-w-2xl px-4 sm:px-6">
-        <h2 class="text-2xl sm:text-3xl font-bold text-center mb-8" data-i18n="calculator.title">ماشین‌حساب مقایسه قیمت</h2>
-        <div class="rounded-2xl border card p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="flex items-center justify-center gap-2.5 mb-5">
+          <img src="./icon/%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D9%87%20%DA%AF%D8%B1%20%D9%87%D9%88%D8%B4%D9%85%D9%86%D8%AF.webp" alt="محاسبه‌گر هوشمند ارزش و مقایسه قیمت" class="custom-icon custom-icon-lg" />
+          <div class="text-center">
+            <h2 class="text-2xl sm:text-3xl font-bold" data-i18n="calculator.title">قبل از فروش، ببینید چقدر دریافت می‌کنید</h2>
+            <p class="muted text-xs sm:text-sm mt-1.5 leading-6" data-i18n="calculator.subtitle">وزن طلا را وارد کنید تا پیشنهاد اولیه آی‌طلا را محاسبه کنید؛ در صورت تمایل، با پیشنهاد خریدار دیگر هم مقایسه کنید.</p>
+          </div>
+        </div>
+        <div class="rounded-3xl border card p-6 sm:p-8 shadow-sm space-y-5">
           <div>
-            <label class="block text-sm font-medium mb-2" data-i18n="calculator.category">دسته طلا</label>
-            <div class="flex gap-3">
-              <button type="button" data-cat="18k" class="cat-btn flex-1 rounded-xl py-3 text-sm font-medium bg-gold-500 text-white">طلای ۱۸ عیار</button>
-              <button type="button" data-cat="melted" class="cat-btn flex-1 rounded-xl py-3 text-sm font-medium bg-gold-50 dark:bg-zinc-800 hover:bg-gold-100">طلای آب‌شده</button>
+            <label class="block text-xs sm:text-sm font-medium mb-2" data-i18n="calculator.category">نوع طلا</label>
+            <div class="flex gap-2">
+              <button type="button" data-cat="18k" aria-pressed="true" class="cat-btn flex-1 rounded-xl py-3 text-sm transition">طلای ۱۸ عیار</button>
+              <button type="button" data-cat="melted" aria-pressed="false" class="cat-btn flex-1 rounded-xl py-3 text-sm transition">طلای آب‌شده</button>
             </div>
           </div>
           <div>
-            <label class="block text-sm font-medium mb-2" data-i18n="calculator.weight">وزن (گرم)</label>
-            <input id="weightInput" type="text" inputmode="decimal" placeholder="مثال: ۱۲٫۵" class="w-full rounded-xl border border-[var(--border)] bg-transparent px-4 py-3 text-lg focus:border-gold-500" />
+            <label for="weightInput" class="block text-xs sm:text-sm font-medium mb-2" data-i18n="calculator.weight">وزن (گرم)</label>
+            <input id="weightInput" type="text" inputmode="decimal" autocomplete="off" placeholder="مثال: ۱۲.۵۲۰" aria-describedby="weightHelp" class="w-full rounded-xl border border-[var(--border)] bg-transparent px-4 py-3 text-base focus:border-gold-500" />
+            <p id="weightHelp" class="muted text-xs mt-1" data-i18n="calculator.weightHelp">می‌توانید از اعداد فارسی یا انگلیسی استفاده کنید.</p>
           </div>
           <div>
-            <label class="block text-sm font-medium mb-2" data-i18n="calculator.competitor">قیمت خریدار دیگر (هر گرم به تومان)</label>
-            <input id="competitorInput" type="text" inputmode="decimal" placeholder="قیمت هر گرم رقیب" class="w-full rounded-xl border border-[var(--border)] bg-transparent px-4 py-3 text-lg focus:border-gold-500" />
+            <label for="competitorInput" class="block text-xs sm:text-sm font-medium mb-2" data-i18n="calculator.competitor">قیمت پیشنهادی خریدار دیگر (اختیاری؛ هر گرم به تومان)</label>
+            <input id="competitorInput" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="مثلاً ۲۴,۸۰۰,۰۰۰" class="w-full rounded-xl border border-[var(--border)] bg-transparent px-4 py-3 text-base focus:border-gold-500" />
           </div>
-          <button id="calcBtn" class="w-full rounded-xl bg-gold-500 py-3.5 text-base font-semibold text-white hover:bg-gold-600 transition shadow-sm" data-i18n="calculator.calculate">محاسبه</button>
-          <div id="resultBox" class="hidden mt-6 space-y-4 border-t border-[var(--border)] pt-6"></div>
+          <button id="calcBtn" type="button" class="gold-button w-full rounded-2xl py-3.5 text-base font-bold transition" data-i18n="calculator.calculate">محاسبه ارزش طلا</button>
+          <p id="calcError" class="hidden text-xs text-red-600 dark:text-red-400" role="alert"></p>
+          <div id="resultBox" class="hidden mt-4 space-y-3 border-t border-[var(--border)] pt-4" aria-live="polite"></div>
         </div>
       </div>
     </section>
 
     <!-- Charts -->
     <section id="charts" class="py-12 sm:py-16">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6">
-        <h2 class="text-2xl sm:text-3xl font-bold text-center mb-8" data-i18n="charts.title">نمودار قیمت تاریخی</h2>
-        <div class="flex justify-center gap-2 mb-6">
-          <button data-range="daily" class="range-btn rounded-full px-4 py-1.5 text-sm font-medium bg-gold-500 text-white">روزانه</button>
-          <button data-range="weekly" class="range-btn rounded-full px-4 py-1.5 text-sm font-medium bg-gold-50 dark:bg-zinc-800">هفتگی</button>
-          <button data-range="monthly" class="range-btn rounded-full px-4 py-1.5 text-sm font-medium bg-gold-50 dark:bg-zinc-800">ماهانه</button>
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="flex items-center justify-center gap-2.5 mb-3">
+          <img src="./icon/%D8%B1%D9%88%D9%86%D8%AF%20%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1%D8%A7%D8%AA%20%D9%82%DB%8C%D9%85%D8%AA%20%D8%B7%D9%84%D8%A7.jpeg" alt="روند تغییرات قیمت طلا" class="custom-icon custom-icon-lg" />
+          <h2 class="text-2xl sm:text-3xl font-bold text-center" data-i18n="charts.title">روند تغییرات قیمت طلا</h2>
+        </div>
+        <p class="muted text-xs sm:text-sm text-center mb-4" data-i18n="charts.subtitle">روند قیمت‌های ثبت‌شده در تاریخچه سامانه</p>
+        <div class="flex justify-center gap-1.5 mb-4">
+          <button type="button" data-range="daily" class="range-btn rounded-full px-3 py-1 text-xs font-medium bg-gold-500 text-white">روزانه</button>
+          <button type="button" data-range="weekly" class="range-btn rounded-full px-3 py-1 text-xs font-medium bg-gold-50 dark:bg-zinc-800">هفتگی</button>
+          <button type="button" data-range="monthly" class="range-btn rounded-full px-3 py-1 text-xs font-medium bg-gold-50 dark:bg-zinc-800">ماهانه</button>
         </div>
         <div class="rounded-2xl border card p-4 sm:p-6 shadow-sm">
-          <div id="chartContainer" class="w-full h-80"></div>
+          <div id="chartContainer" class="w-full h-72 sm:h-80" role="img" aria-label="نمودار تغییرات قیمت طلا"><div class="chart-empty" data-i18n="charts.loading">در حال دریافت اطلاعات نمودار...</div></div>
         </div>
       </div>
     </section>
 
     <!-- Process -->
     <section id="process" class="py-12 sm:py-16 bg-[var(--card)]/50">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6">
-        <h2 class="text-2xl sm:text-3xl font-bold text-center mb-10" data-i18n="process.title">فرآیند معامله</h2>
-        <div id="steps" class="space-y-6"></div>
-        <div class="mt-10 rounded-xl border border-amber-300/50 bg-amber-50 dark:bg-amber-950/30 dark:border-amber-700/40 p-4 text-center text-sm text-amber-800 dark:text-amber-200" data-i18n="process.paymentNote">
-          توجه: پرداخت وجه روز بعد از معامله بین ساعت ۱۲:۵۰ تا ۱۳:۳۰ انجام می‌شود.
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="text-center mb-6">
+          <div class="flex items-center justify-center gap-2.5 mb-1">
+            <img src="./icon/%D9%81%D8%B1%D8%A7%DB%8C%D9%86%D8%AF%20%D9%85%D8%B9%D8%A7%D9%85%D9%84%D9%87.webp" alt="فرآیند معامله" class="custom-icon custom-icon-lg" />
+            <h2 class="text-2xl sm:text-3xl font-bold" data-i18n="process.title">فروش طلای شما چگونه انجام می‌شود؟</h2>
+          </div>
+          <p class="text-xs muted" data-i18n="process.subtitle">از استعلام اولیه تا بررسی طلا، توافق و دریافت وجه</p>
+        </div>
+        <div id="steps" class="space-y-4"></div>
+        <div class="mt-6 rounded-xl border border-rose-400/75 dark:border-rose-400/50 bg-amber-50 dark:bg-amber-950/30 p-3.5 text-center text-xs sm:text-sm text-amber-800 dark:text-amber-200 leading-6" data-i18n="process.paymentNote">
+          توجه: معاملات بالای ۲ میلیارد تومان، به دلیل سقف و ضوابط انتقال بانکی، در روز کاری (بانکی) بعد از معامله بین ساعت ۱۲:۵۰ تا ۱۳:۳۰ تسویه می‌شوند.
         </div>
       </div>
     </section>
@@ -149,107 +243,336 @@
     <!-- Contact -->
     <section id="contact" class="py-12 sm:py-16">
       <div class="mx-auto max-w-4xl px-4 sm:px-6">
-        <h2 class="text-2xl sm:text-3xl font-bold text-center mb-10" data-i18n="contact.title">تماس و آدرس</h2>
-        <div class="grid gap-6 sm:grid-cols-3">
-          <a href="tel:09015043008" class="rounded-2xl border card p-6 text-center shadow-sm hover:shadow-md hover:border-gold-400 transition group">
-            <div class="text-3xl mb-3">📞</div>
-            <h3 class="font-semibold mb-1" data-i18n="contact.phone">تلفن</h3>
-            <p class="text-gold-600 dark:text-gold-400 font-medium dir-ltr">09015043008</p>
-          </a>
-          <div class="rounded-2xl border card p-6 text-center shadow-sm">
-            <div class="text-3xl mb-3">📍</div>
-            <h3 class="font-semibold mb-1" data-i18n="contact.location">محل معامله</h3>
-            <p class="text-sm muted leading-relaxed" data-i18n="contact.address">طلافروشی رضوان، کوچه حافظ، مرکز خرید برلیان، واحد ۱۹، زاهدان</p>
+        <div class="flex items-center justify-center gap-2.5 mb-5 sm:mb-6">
+          <img src="./icon/%D9%87%D9%85%D8%A7%D9%87%D9%86%DA%AF%DB%8C%D8%8C%D8%AA%D9%85%D8%A7%D8%B3%20%D9%88%20%D9%85%D8%AD%D9%84%20%D9%85%D8%B9%D8%A7%D9%85%D9%84%D9%87.png" alt="هماهنگی، تماس و محل معامله" class="custom-icon custom-icon-lg" />
+          <h2 class="text-2xl sm:text-3xl font-bold text-center" data-i18n="contact.title">برای فروش طلا با ما در ارتباط باشید</h2>
+        </div>
+
+        <div class="rounded-2xl border card p-4 sm:p-6 shadow-sm space-y-3.5 text-start">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-start gap-2 text-sm sm:text-base">
+              <span>📞</span>
+              <span class="muted" data-i18n="contact.phone">تلفن</span>
+              <a href="tel:09015043008" dir="ltr" class="font-bold text-gold-600 dark:text-gold-400">09015043008</a>
+            </div>
+            <a href="tel:09015043008" class="gold-button block w-full text-center rounded-xl py-2.5 sm:py-3 text-xs sm:text-sm font-bold transition" data-i18n="contact.callNow">تماس</a>
           </div>
-          <div class="rounded-2xl border card p-6 text-center shadow-sm">
-            <div class="text-3xl mb-3">🕐</div>
-            <h3 class="font-semibold mb-1" data-i18n="contact.hours">ساعات کاری</h3>
-            <p class="text-sm muted" data-i18n="contact.hoursValue">۱۱:۰۰–۱۳:۳۰ و ۱۶:۰۰–۲۰:۰۰</p>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5">
+            <div class="flex items-center justify-start gap-1.5 text-xs sm:text-sm muted mb-1.5">
+              <span>📍</span>
+              <span class="font-medium" data-i18n="contact.location">محل معامله</span>
+            </div>
+            <p class="text-xs sm:text-sm font-medium leading-6 text-start break-words" data-i18n-html="contact.address">زاهدان، طلافروشی رضوان، کوچه حافظ، <strong>پاساژ برلیان</strong>، واحد <strong>۱۹</strong></p>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5">
+            <div class="flex items-center justify-start gap-1.5 text-xs sm:text-sm muted mb-1.5">
+              <span>🕐</span>
+              <span class="font-medium" data-i18n="contact.hours">ساعات کاری</span>
+            </div>
+            <p class="text-sm sm:text-base font-medium leading-7 text-start" data-i18n="contact.hoursValue">۱۱ الی ۱۳:۳۰ و ۱۴ الی ۲۰:۳۰</p>
+            <p class="text-sm sm:text-base font-normal leading-7 text-start text-rose-700/85 dark:text-rose-300/85 mt-0.5" data-i18n="contact.hoursNote">به جز ایام تعطیل رسمی</p>
           </div>
         </div>
-        <div class="mt-8 text-center">
-          <a href="tel:09015043008" class="inline-flex items-center gap-2 rounded-full bg-gold-500 px-8 py-3.5 text-base font-semibold text-white shadow-md hover:bg-gold-600 transition" data-i18n="contact.callNow">تماس بگیرید</a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-12 sm:py-16 bg-[var(--card)]/50">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="text-center mb-5">
+          <h2 class="text-2xl sm:text-3xl font-bold" data-i18n="faq.title">سؤالات متداول</h2>
+          <p class="muted text-xs mt-1" data-i18n="faq.subtitle">پاسخ پرسش‌هایی که ممکن است پیش از فروش طلا داشته باشید.</p>
+        </div>
+        <div class="grid gap-3">
+          <details class="faq-item"><summary data-i18n="faq.q1">چه نوع طلاهایی خریداری می‌شود؟</summary><div class="faq-answer" data-i18n="faq.a1">طلای دست دوم، طلای شکسته و طلای آب‌شده خریداری می‌شود. برای فروش نوع خاصی از طلا، لطفاً تماس بگیرید.</div></details>
+          <details class="faq-item"><summary data-i18n="faq.q2">مبلغ نهایی فروش چگونه مشخص می‌شود؟</summary><div class="faq-answer" data-i18n="faq.a2">مبلغ نهایی پس از جرم‌گیری طلا و کسر فنر و سنگ‌های تزئینی محصول و بررسی عیار طلا، در حضور شما و با توافق طرفین مشخص می‌شود.</div></details>
+          <details class="faq-item"><summary data-i18n="faq.q3">آیا وزن‌کشی و عیارسنجی در حضور من انجام می‌شود؟</summary><div class="faq-answer" data-i18n="faq.a3">بله، کسر فنر در صورت وجود، کسر سنگ‌های تزئینی و جرم‌گیری طلا که معمولاً با شعله آتش صورت می‌گیرد، در حضور شما و در محل معامله انجام می‌شود.</div></details>
+          <details class="faq-item"><summary data-i18n="faq.q4">شرایط پرداخت چگونه است؟</summary><div class="faq-answer" data-i18n="faq.a4">اگر سقف انتقال وجه با تلفن همراه در زمان معامله تکمیل نشده باشد، مبلغ همان زمان منتقل می‌شود. در غیر این صورت، واریز طبق روال بانکی در روز کاری بعد انجام می‌شود. برای مبالغ بالای دو میلیارد تومان، زمان‌بندی درج‌شده در بخش فرآیند معامله را در نظر بگیرید.</div></details>
+          <details class="faq-item"><summary data-i18n="faq.q5">آیا قیمت درج‌شده در سایت قطعی است؟</summary><div class="faq-answer" data-i18n="faq.a5">قیمت هر گرم طلای ۱۸ عیار برای خرید قطعی است؛ اما مبلغ نهایی پس از وزن‌کشی و عیارسنجی مشخص می‌شود.</div></details>
+          <details class="faq-item"><summary data-i18n="faq.q6">برای مراجعه حضوری چه کاری باید انجام دهم؟</summary><div class="faq-answer" data-i18n="faq.a6">برای هماهنگی و اطمینان از شرایط معامله، با شماره ۰۹۰۱۵۰۴۳۰۰۸ تماس بگیرید و سپس به نشانی درج‌شده در بخش تماس مراجعه کنید.</div></details>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-[var(--border)] py-8">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm muted">
-      <div>© 2026 <span id="footerBrand">ایتالا</span>. <span data-i18n="footer.rights">تمامی حقوق محفوظ است.</span></div>
-      <a href="https://github.com" target="_blank" rel="noopener" class="hover:text-gold-600 transition" data-i18n="footer.openSource">اوپن‌سورس روی گیت‌هاب</a>
+  <footer class="border-t border-[var(--border)] py-7">
+    <div class="mx-auto max-w-5xl px-3.5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs muted">
+      <div>© 2026 <span id="footerBrand">آی‌طلا</span>. <span data-i18n="footer.rights">تمامی حقوق محفوظ است.</span></div>
+      <a href="#contact" class="hover:text-gold-600 transition" data-i18n="footer.contact">رهدار</a>
     </div>
   </footer>
 
+  <noscript><div class="p-3 text-center text-xs">برای نمایش نرخ‌ها و استفاده از ماشین‌حساب، جاوااسکریپت مرورگر باید فعال باشد.</div></noscript>
+  <div class="fixed bottom-0 inset-x-0 z-40 bg-transparent p-3 sm:hidden">
+    <a href="tel:09015043008" class="flex w-full items-center justify-center rounded-full border border-[#e7cfa0]/55 dark:border-[#f3d89c]/35 bg-gradient-to-r from-[#edd49c]/72 via-[#e2be76]/68 to-[#b8863b]/72 dark:from-[#b98d3a]/52 dark:via-[#9a6f28]/48 dark:to-[#6d4916]/55 px-5 py-3 text-sm font-bold text-[#261b08] dark:text-[#fff3d6] shadow-lg shadow-[#6b4a14]/20 backdrop-blur-xl transition hover:from-[#f3dca6]/82 hover:via-[#e8c682]/78 hover:to-[#c28e42]/82 dark:hover:from-[#c89a42]/62 dark:hover:via-[#aa7b2f]/58 dark:hover:to-[#7b531b]/65" data-i18n="mobile.call">همین حالا تماس بگیرید</a>
+  </div>
+
   <script>
-    // ========== i18n ==========
     const T = {
       fa: {
-        brand: "ایتالا", tagline: "قبل از فروش طلا، قیمت ما رو مقایسه کن.",
-        nav: { home: "خانه", calculator: "ماشین‌حساب", charts: "نمودار قیمت", process: "فرآیند معامله", contact: "تماس" },
-        hero: { title: "قیمت خرید طلای شما" },
-        price: { itala18k: "طلای ۱۸ عیار", italaMelted: "طلای آب‌شده", unit: "تومان / هر گرم", note: "قیمت نهایی پس از توزین و تعیین عیار در محل معامله مشخص می‌شود." },
-        calculator: { title: "ماشین‌حساب مقایسه قیمت", category: "دسته طلا", weight: "وزن (گرم)", competitor: "قیمت خریدار دیگر (هر گرم به تومان)", calculate: "محاسبه", italaPrice: "قیمت ایتالا (هر گرم)", italaTotal: "پیشنهاد ایتالا", competitorTotal: "پیشنهاد رقیب", difference: "تفاوت", italaBetter: "پیشنهاد ایتالا بهتر است", competitorBetter: "پیشنهاد رقیب بهتر است", equal: "هر دو پیشنهاد برابر هستند" },
-        charts: { title: "نمودار قیمت تاریخی", daily: "روزانه", weekly: "هفتگی", monthly: "ماهانه" },
-        process: {
-          title: "فرآیند معامله",
-          steps: [
-            { title: "مشاهده قیمت", desc: "قیمت روز را در سایت ببینید" },
-            { title: "محاسبه ارزش", desc: "با ماشین‌حساب ارزش تقریبی طلای خود را حساب کنید" },
-            { title: "مقایسه", desc: "پیشنهاد ایتالا را با خریدار دیگر مقایسه کنید" },
-            { title: "تماس", desc: "با شماره ۰۹۰۱۵۰۴۳۰۸۰ تماس بگیرید" },
-            { title: "مراجعه حضوری", desc: "به آدرس طلافروشی رضوان مراجعه کنید" },
-            { title: "توزین و بازرسی", desc: "طلا توزین و عیارسنجی می‌شود" },
-            { title: "تحویل و رسید", desc: "طلا تحویل و رسید کتبی دریافت می‌کنید" },
-            { title: "پرداخت", desc: "پرداخت روز بعد بین ۱۲:۵۰ تا ۱۳:۳۰ انجام می‌شود" }
-          ],
-          paymentNote: "توجه: پرداخت وجه روز بعد از معامله بین ساعت ۱۲:۵۰ تا ۱۳:۳۰ انجام می‌شود."
+        brand: "آی‌طلا",
+        tagline: "قیمت خرید را بررسی کنید، ارزش طلای خود را بسنجید و پیش از مراجعه با اطمینان تصمیم بگیرید.",
+        hero: {
+          eyebrow: "خرید طلای دست‌دوم و آب‌شده",
+          title: "خرید طلای دست دوم در زاهدان با نرخ شفاف روز",
+          primary: "محاسبه ارزش طلای من"
         },
-        contact: { title: "تماس و آدرس", phone: "تلفن", location: "محل معامله", address: "طلافروشی رضوان، کوچه حافظ، مرکز خرید برلیان، واحد ۱۹، زاهدان", hours: "ساعات کاری", hoursValue: "۱۱:۰۰–۱۳:۳۰ و ۱۶:۰۰–۲۰:۰۰", callNow: "تماس بگیرید" },
-        footer: { rights: "تمامی حقوق محفوظ است.", openSource: "اوپن‌سورس روی گیت‌هاب" },
+        nav: {
+          home: "خانه",
+          calculator: "ماشین‌حساب",
+          charts: "نمودار قیمت",
+          process: "فرآیند معامله",
+          contact: "تماس"
+        },
+        price: {
+          itala18k: "نرخ خرید طلای دست دوم ۱۸ عیار",
+          italaMelted: "نرخ خرید طلای آب‌شده و شمش",
+          unit: "تومان / هر گرم",
+          note: 'نرخ نمایش‌داده‌شده، پیشنهاد خرید <span class="text-rose-500/75 dark:text-rose-400/75 font-medium">یک گرم</span> طلاست',
+          loading: "در حال دریافت آخرین نرخ...",
+          updated: "زمان دریافت نرخ از سامانه: ",
+          fallback: "نرخ در دسترس نیست، لطفا صفحه را رفرش کنید",
+          unavailable: "نرخ در دسترس نیست، لطفا صفحه را رفرش کنید",
+          na: "نرخ در دسترس نیست، لطفا صفحه را رفرش کنید"
+        },
+        calculator: {
+          title: "قبل از فروش، ببینید چقدر دریافت می‌کنید",
+          subtitle: "وزن طلا را وارد کنید تا پیشنهاد اولیه آی‌طلا را محاسبه کنید؛ در صورت تمایل، با پیشنهاد خریدار دیگر هم مقایسه کنید.",
+          category: "نوع طلا",
+          cat18k: "طلای ۱۸ عیار",
+          catMelted: "طلای آب‌شده",
+          weight: "وزن (گرم)",
+          weightPlaceholder: "مثال: ۱۲.۵۲۰",
+          weightHelp: "می‌توانید از اعداد فارسی یا انگلیسی استفاده کنید.",
+          competitor: "قیمت پیشنهادی خریدار دیگر (اختیاری؛ هر گرم به تومان)",
+          competitorPlaceholder: "مثلاً ۲۴,۸۰۰,۰۰۰",
+          calculate: "محاسبه ارزش طلا",
+          currency: "تومان",
+          italaPrice: "نرخ پیشنهادی آی‌طلا (هر گرم)",
+          italaTotal: "مبلغ برآوردی آی‌طلا",
+          competitorTotal: "مبلغ پیشنهادی خریدار دیگر",
+          difference: "اختلاف مبلغ پیشنهادی",
+          italaBetter: "پیشنهاد اولیه آی‌طلا بالاتر است",
+          competitorBetter: "پیشنهاد خریدار دیگر بالاتر است",
+          equal: "هر دو پیشنهاد برابر هستند",
+          enterWeight: "لطفاً وزن معتبر و بزرگ‌تر از صفر وارد کنید.",
+          noPrice: "در حال حاضر نرخ معتبر برای محاسبه در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید.",
+          estimate: "این محاسبه تقریبی است و مبلغ قطعی پس از بررسی وزن و عیار و توافق طرفین مشخص می‌شود.",
+          arrangeCall: "تماس برای هماهنگی معامله"
+        },
+        charts: {
+          title: "روند تغییرات قیمت طلا",
+          subtitle: "تاریخچه نرخ‌های ثبت‌شده در سامانه آی‌طلا (تومان برای هر گرم)",
+          daily: "روزانه",
+          weekly: "هفتگی",
+          monthly: "ماهانه",
+          loading: "در حال دریافت اطلاعات نمودار...",
+          empty: "در حال حاضر داده‌ای برای نمایش نمودار وجود ندارد.",
+          libError: "کتابخانه نمودار بارگذاری نشد؛ لطفاً اتصال اینترنت را بررسی کنید.",
+          basisUnknown: "نوع نرخ ذخیره‌شده در تاریخچه مشخص نیست؛ برای جلوگیری از نمایش قیمت نادرست، نمودار فعلاً نمایش داده نمی‌شود."
+        },
+        faq: {
+          title: "سؤالات متداول",
+          subtitle: "پاسخ پرسش‌هایی که ممکن است پیش از فروش طلا داشته باشید.",
+          q1: "چه نوع طلاهایی خریداری می‌شود؟",
+          a1: "طلای دست دوم، طلای شکسته و طلای آب‌شده خریداری می‌شود. برای فروش نوع خاصی از طلا، لطفاً تماس بگیرید.",
+          q2: "مبلغ نهایی فروش چگونه مشخص می‌شود؟",
+          a2: "مبلغ نهایی پس از جرم‌گیری طلا و کسر فنر و سنگ‌های تزئینی محصول و بررسی عیار طلا، در حضور شما و با توافق طرفین مشخص می‌شود.",
+          q3: "آیا وزن‌کشی و عیارسنجی در حضور من انجام می‌شود؟",
+          a3: "بله، کسر فنر در صورت وجود، کسر سنگ‌های تزئینی و جرم‌گیری طلا که معمولاً با شعله آتش صورت می‌گیرد، در حضور شما و در محل معامله انجام می‌شود.",
+          q4: "شرایط پرداخت چگونه است؟",
+          a4: "اگر سقف انتقال وجه با تلفن همراه در زمان معامله تکمیل نشده باشد، مبلغ همان زمان منتقل می‌شود. در غیر این صورت، واریز طبق روال بانکی در روز کاری بعد انجام می‌شود. برای مبالغ بالای دو میلیارد تومان، زمان‌بندی درج‌شده در بخش فرآیند معامله را در نظر بگیرید.",
+          q5: "آیا قیمت درج‌شده در سایت قطعی است؟",
+          a5: "قیمت هر گرم طلای ۱۸ عیار برای خرید قطعی است؛ اما مبلغ نهایی پس از وزن‌کشی و عیارسنجی مشخص می‌شود.",
+          q6: "برای مراجعه حضوری چه کاری باید انجام دهم؟",
+          a6: "برای هماهنگی و اطمینان از شرایط معامله، با شماره ۰۹۰۱۵۰۴۳۰۰۸ تماس بگیرید و سپس به نشانی درج‌شده در بخش تماس مراجعه کنید."
+        },
+        mobile: { call: "همین حالا تماس بگیرید" },
+        process: {
+          title: "فروش طلای شما چگونه انجام می‌شود؟",
+          subtitle: "از استعلام اولیه تا بررسی طلا، توافق و دریافت وجه",
+          quickSteps: [
+            { num: "۱", icon: "📊", title: "مشاهده قیمت و استعلام", desc: "نرخ خرید را بررسی کنید، ارزش تقریبی طلای خود را محاسبه کنید و برای هماهنگی با آی‌طلا تماس بگیرید." },
+            { num: "۲", icon: "⚖️", title: "مراجعه و بررسی طلا", desc: "در محل معامله، وزن و عیار طلای شما در حضورتان بررسی می‌شود." }
+          ],
+          trustSteps: [
+            { num: "۳", icon: "🛡️", badge: "ثبت جزئیات معامله", title: "توافق نهایی و دریافت رسید کتبی", desc: "پس از بررسی طلا و توافق بر مبلغ نهایی، جزئیات معامله در رسید کتبی ثبت می‌شود." },
+            { num: "۴", icon: "💳", badge: "زمان‌بندی اعلام‌شده", title: "واریز وجه معامله", desc: "وجه معامله طبق زمان‌بندی اعلام‌شده و در روز کاری بانکی بعد از ثبت معامله به حساب شما واریز می‌شود." }
+          ],
+          paymentNote: "توجه: معاملات بالای ۲ میلیارد تومان، به دلیل سقف و ضوابط انتقال بانکی، در روز کاری (بانکی) بعد از معامله بین ساعت ۱۲:۵۰ تا ۱۳:۳۰ تسویه می‌شوند."
+        },
+        contact: {
+          title: "برای فروش طلا با ما در ارتباط باشید",
+          phone: "تلفن",
+          location: "محل معامله",
+          address: "زاهدان، طلافروشی رضوان، کوچه حافظ، <strong>پاساژ برلیان</strong>، واحد <strong>۱۹</strong>",
+          hours: "ساعات کاری",
+          hoursValue: "۱۱ الی ۱۳:۳۰ و ۱۴ الی ۲۰:۳۰",
+          hoursNote: "به جز ایام تعطیل رسمی",
+          callNow: "تماس"
+        },
+        footer: { rights: "تمامی حقوق محفوظ است.", contact: "رهدار" },
         lang: "English"
       },
       en: {
-        brand: "ITALA", tagline: "Before selling your gold, compare our price.",
-        nav: { home: "Home", calculator: "Calculator", charts: "Price Charts", process: "Process", contact: "Contact" },
-        hero: { title: "We Buy Your Gold" },
-        price: { itala18k: "18-karat gold", italaMelted: "Melted gold (ābshodeh)", unit: "Toman / per gram", note: "Final price is determined after weighing and purity verification at the transaction location." },
-        calculator: { title: "Price Comparison Calculator", category: "Gold category", weight: "Weight (grams)", competitor: "Other buyer's price (per gram in Toman)", calculate: "Calculate", italaPrice: "ITALA price (per gram)", italaTotal: "ITALA offer", competitorTotal: "Competitor offer", difference: "Difference", italaBetter: "ITALA offer is better", competitorBetter: "Competitor offer is better", equal: "Both offers are equal" },
-        charts: { title: "Historical Price Chart", daily: "Daily", weekly: "Weekly", monthly: "Monthly" },
-        process: {
-          title: "Transaction Process",
-          steps: [
-            { title: "Check price", desc: "View today's price on the website" },
-            { title: "Calculate value", desc: "Estimate your gold's value with the calculator" },
-            { title: "Compare", desc: "Compare ITALA's offer with another buyer" },
-            { title: "Call", desc: "Call 09015043008" },
-            { title: "Visit in person", desc: "Come to RezaVan Jewelry Store" },
-            { title: "Weigh & inspect", desc: "Gold is weighed and purity verified" },
-            { title: "Hand over & receipt", desc: "Gold is handed over against a written receipt" },
-            { title: "Payment", desc: "Payment is transferred the next day between 12:50 and 13:30" }
-          ],
-          paymentNote: "Note: Payment is made the day after the transaction between 12:50 and 13:30."
+        brand: "ITALA",
+        tagline: "Check our buying rate, estimate your gold's value, and make an informed decision before visiting.",
+        hero: {
+          eyebrow: "Pre-owned and melted gold buying",
+          title: "Sell your gold with a clear daily buying rate in Zahedan",
+          primary: "Calculate my gold's value"
         },
-        contact: { title: "Contact & Location", phone: "Phone", location: "Transaction location", address: "RezaVan Jewelry Store, Kooche Hafez, Borlian Shopping Center, Unit 19, Zahedan, Iran", hours: "Business hours", hoursValue: "11:00–13:30 and 16:00–20:00", callNow: "Call now" },
-        footer: { rights: "All rights reserved.", openSource: "Open source on GitHub" },
+        nav: {
+          home: "Home",
+          calculator: "Calculator",
+          charts: "Price Charts",
+          process: "Process",
+          contact: "Contact"
+        },
+        price: {
+          itala18k: "18k pre-owned gold buying rate",
+          italaMelted: "Melted gold & bullion buying rate",
+          unit: "Toman / gram",
+          note: 'The displayed rate is the purchase offer per gram of gold.',
+          loading: "Retrieving the latest rate...",
+          updated: "Rate received from pricing service at: ",
+          fallback: "Rate unavailable",
+          unavailable: "Rate unavailable",
+          na: "Rate unavailable"
+        },
+        calculator: {
+          title: "See your estimated payment before selling",
+          subtitle: "Enter the weight to calculate ITALA's initial offer. You can optionally compare it with another buyer's offer.",
+          category: "Gold type",
+          cat18k: "18-karat gold",
+          catMelted: "Melted gold",
+          weight: "Weight (grams)",
+          weightPlaceholder: "e.g. 12.520",
+          weightHelp: "Persian or English digits are accepted.",
+          competitor: "Another buyer's offer (optional; per gram in Toman)",
+          competitorPlaceholder: "e.g. 24,800,000",
+          calculate: "Calculate gold value",
+          currency: "Toman",
+          italaPrice: "ITALA initial rate (per gram)",
+          italaTotal: "Estimated ITALA offer",
+          competitorTotal: "Other buyer's offer",
+          difference: "Offer difference",
+          italaBetter: "ITALA's initial offer is higher",
+          competitorBetter: "The other buyer's offer is higher",
+          equal: "Both offers are equal",
+          enterWeight: "Please enter a valid weight greater than zero.",
+          noPrice: "A valid current rate is not available. Please try again shortly.",
+          estimate: "This is an estimate. The final amount is determined after weighing, purity verification, and mutual agreement.",
+          arrangeCall: "Call to arrange a transaction"
+        },
+        charts: {
+          title: "Gold price history",
+          subtitle: "Recorded rate history in the ITALA system (Toman per gram)",
+          daily: "Daily",
+          weekly: "Weekly",
+          monthly: "Monthly",
+          loading: "Loading chart data...",
+          empty: "There is currently no chart data to display.",
+          libError: "Chart library could not be loaded. Please check your connection.",
+          basisUnknown: "The price basis in the stored history is unspecified. The chart is hidden to avoid showing an inaccurate rate."
+        },
+        faq: {
+          title: "Frequently asked questions",
+          subtitle: "Answers to common questions before selling your gold.",
+          q1: "What types of gold do you buy?",
+          a1: "We buy second-hand gold, broken gold, and melted gold. For a specific type of gold, please contact us.",
+          q2: "How is the final selling amount determined?",
+          a2: "The final amount is determined after cleaning the gold, removing springs and decorative stones from the item, and checking its purity, in your presence and by mutual agreement.",
+          q3: "Are weighing and purity checks done in my presence?",
+          a3: "Yes. Removing any springs, removing decorative stones, and cleaning the gold—usually with a flame—are carried out at the transaction location in your presence.",
+          q4: "What are the payment terms?",
+          a4: "If the mobile transfer limit has not been completed at the time of the transaction, the payment is transferred then. Otherwise, it is transferred on the next banking business day. For amounts above 2 billion Toman, see the schedule in the transaction process section.",
+          q5: "Is the price shown on the website final?",
+          a5: "The displayed price per gram of 18-karat gold is the confirmed buying price; the final total is determined after weighing and purity testing.",
+          q6: "What should I do before visiting?",
+          a6: "Call 09015043008 to coordinate and confirm the transaction arrangements, then visit the address listed in the contact section."
+        },
+        mobile: { call: "Call now" },
+        process: {
+          title: "How does selling your gold work?",
+          subtitle: "From the initial quote to inspection, agreement, and payment",
+          quickSteps: [
+            { num: "1", icon: "📊", title: "Check the rate and contact us", desc: "Review the buying rate, estimate your gold's value, and call ITALA to coordinate your visit." },
+            { num: "2", icon: "⚖️", title: "Visit and have your gold checked", desc: "Your gold's weight and purity are checked in your presence at the transaction location." }
+          ],
+          trustSteps: [
+            { num: "3", icon: "🛡️", badge: "Written transaction record", title: "Agree on the amount and receive a receipt", desc: "After inspection and agreement on the final amount, the transaction details are recorded in a written receipt." },
+            { num: "4", icon: "💳", badge: "Stated payment schedule", title: "Receive the payment", desc: "Payment is transferred according to the stated schedule, on the next banking business day after the transaction is recorded." }
+          ],
+          paymentNote: "Note: Transactions above 2 billion Toman are settled on the next banking business day after the transaction between 12:50 and 13:30 due to banking transfer limits."
+        },
+        contact: {
+          title: "Contact us to sell your gold",
+          phone: "Phone",
+          location: "Transaction location",
+          address: "Zahedan, RezaVan Jewelry Store, Kooche Hafez, <strong>Borlian Shopping Center</strong>, Unit <strong>19</strong>",
+          hours: "Business hours",
+          hoursValue: "11:00–13:30 and 14:00–20:30",
+          hoursNote: "Except official holidays",
+          callNow: "Call"
+        },
+        footer: { rights: "All rights reserved.", contact: "Rahdar" },
         lang: "فارسی"
       }
     };
 
+    const API_BASE = "https://api.itala.top";
+    const ACTIVE_CAT_CLASSES = ["bg-gold-500", "text-[#211b0d]", "border-gold-500", "shadow-sm", "ring-2", "ring-gold-500/35", "font-bold"];
+    const INACTIVE_CAT_CLASSES = ["bg-[var(--bg)]", "text-[var(--fg)]", "border-[var(--border)]", "opacity-80", "hover:opacity-100", "hover:border-gold-400", "font-semibold"];
+
     let locale = localStorage.getItem("itala-locale") || "fa";
-    let theme = localStorage.getItem("itala-theme") || "light";
-    let referencePrice = 25000000; // Toman 18k (fallback)
-    let referencePriceMelted = 25000000; // Toman melted per gram (fallback)
+    const systemPrefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+    let theme = localStorage.getItem("itala-theme") || (systemPrefersDark ? "dark" : "light");
+    let referencePrice = null; // API reference price in Toman per gram of 18k gold
+    let priceReceivedAt = null;
+    let priceSourceStatus = "loading";
     let history = [];
+    let historyPriceBasis = null;
+    let priceRequestInFlight = false;
+    let historyRequestInFlight = false;
     let currentRange = "daily";
+    let selectedCat = "18k";
     let chart = null;
     let series = null;
 
-    const API_BASE = "https://api.itala.top";
-    const MULTIPLIER = 0.98; // applied on frontend
-    // Prices from API and history are already in Toman
-    const toToman = n => Math.round(Number(n) || 0);
+    const weightInput = document.getElementById("weightInput");
+    const competitorInput = document.getElementById("competitorInput");
+    const chartContainer = document.getElementById("chartContainer");
+
+    const toToman = (n) => Math.round(Number(n) || 0);
     const fmt = (n) => new Intl.NumberFormat(locale === "fa" ? "fa-IR" : "en-US").format(Math.round(n));
+
+    function getTranslation(obj, path) {
+      return path.split(".").reduce((acc, key) => acc?.[key], obj);
+    }
+
+    function toEnglishDigits(str) {
+      return String(str ?? "")
+        .replace(/[۰-۹]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 1728))
+        .replace(/[٠-٩]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 1632))
+        .replace(/[٫٬،]/g, ".");
+    }
+
+    function parseWeight(value) {
+      const normalized = toEnglishDigits(value).replace(/\s/g, "").replace(/,/g, ".");
+      return /^\d+(\.\d+)?$/.test(normalized) ? Number(normalized) : NaN;
+    }
+
+    function syncCategoryButtons() {
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        const isActive = btn.dataset.cat === selectedCat;
+        btn.setAttribute("aria-pressed", String(isActive));
+        btn.classList.remove(...ACTIVE_CAT_CLASSES, ...INACTIVE_CAT_CLASSES);
+        btn.classList.add(...(isActive ? ACTIVE_CAT_CLASSES : INACTIVE_CAT_CLASSES));
+      });
+    }
 
     function applyLocale() {
       const t = T[locale];
@@ -258,248 +581,447 @@
       document.getElementById("brand").textContent = t.brand;
       document.getElementById("footerBrand").textContent = t.brand;
       document.getElementById("langBtn").textContent = t.lang;
+      weightInput.placeholder = t.calculator.weightPlaceholder;
+      competitorInput.placeholder = t.calculator.competitorPlaceholder;
 
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const keys = el.getAttribute("data-i18n").split(".");
-        let val = t;
-        for (const k of keys) val = val?.[k];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const val = getTranslation(t, el.dataset.i18n);
         if (typeof val === "string") el.textContent = val;
       });
 
-      // Update category buttons
-      document.querySelectorAll(".cat-btn").forEach(btn => {
-        const cat = btn.dataset.cat;
-        btn.textContent = cat === "18k" ? t.price.itala18k : t.price.italaMelted;
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const val = getTranslation(t, el.dataset.i18nHtml);
+        if (typeof val === "string") el.innerHTML = val;
       });
 
-      // Range buttons
-      document.querySelectorAll(".range-btn").forEach(btn => {
-        const r = btn.dataset.range;
-        btn.textContent = t.charts[r];
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        btn.textContent = btn.dataset.cat === "18k" ? t.calculator.cat18k : t.calculator.catMelted;
       });
 
-      // Steps
+      document.querySelectorAll(".range-btn").forEach((btn) => {
+        btn.textContent = t.charts[btn.dataset.range];
+      });
+
       const stepsEl = document.getElementById("steps");
-      stepsEl.innerHTML = t.process.steps.map((s, i) => `
-        <div class="flex gap-4 items-start">
-          <div class="flex-shrink-0 w-8 h-8 rounded-full bg-gold-500 text-white flex items-center justify-center text-sm font-bold">${i + 1}</div>
-          <div>
-            <h3 class="font-semibold">${s.title}</h3>
-            <p class="text-sm muted">${s.desc}</p>
-          </div>
+      const arrow = locale === "fa" ? "←" : "→";
+      stepsEl.innerHTML = `
+        <div class="grid gap-3.5 md:grid-cols-2">
+          ${t.process.quickSteps.map((s, idx) => `
+            <div class="relative rounded-2xl border card p-5 sm:p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-gold-500 text-white text-xs font-bold">${s.num}</span>
+                  <span class="text-base">${s.icon}</span>
+                </div>
+                <h3 class="font-bold text-sm sm:text-base mb-1.5">${s.title}</h3>
+                <p class="text-xs sm:text-sm muted leading-7">${s.desc}</p>
+              </div>
+              ${idx < t.process.quickSteps.length - 1 ? `<span class="hidden md:flex absolute top-1/2 -translate-y-1/2 ${locale === "fa" ? "-left-3" : "-right-3"} z-10 h-6 w-6 items-center justify-center rounded-full bg-[var(--bg)] border border-[var(--border)] text-xs text-gold-600 dark:text-gold-400 font-bold">${arrow}</span>` : ""}
+            </div>
+          `).join("")}
         </div>
-      `).join("");
+        <div class="grid gap-3.5 md:grid-cols-2 pt-1">
+          ${t.process.trustSteps.map((s) => `
+            <div class="rounded-2xl border border-gold-400/70 dark:border-gold-500/50 bg-gradient-to-br from-gold-50/80 via-[var(--card)] to-[var(--card)] dark:from-gold-950/20 dark:via-[var(--card)] dark:to-[var(--card)] p-5 sm:p-6 shadow-sm transition">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-gold-500 text-white text-xs font-bold shadow-sm">${s.num}</span>
+                  <span class="text-lg">${s.icon}</span>
+                </div>
+                <span class="rounded-full bg-gold-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-gold-700 dark:text-gold-300">${s.badge}</span>
+              </div>
+              <h3 class="font-bold text-base sm:text-lg mb-1.5 text-gold-700 dark:text-gold-300">${s.title}</h3>
+              <p class="text-xs sm:text-sm leading-7 opacity-90">${s.desc}</p>
+            </div>
+          `).join("")}
+        </div>
+      `;
 
       updatePrices();
+      updatePriceStatus();
       if (chart) updateChart();
+      else if (!history.length) chartContainer.innerHTML = `<div class="chart-empty">${t.charts.empty}</div>`;
     }
 
     function applyTheme() {
       document.documentElement.classList.toggle("dark", theme === "dark");
       document.getElementById("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
-      if (chart) {
-        // recreate chart on theme change is simpler
-        initChart();
-      }
+      if (chart) initChart();
+    }
+
+    function getOfferRate(kind, reference = referencePrice) {
+      if (!Number.isFinite(reference) || reference <= 0) return null;
+      const value = kind === "melted"
+        ? reference * 0.99
+        : reference * (740 / 750) - 120000;
+      return Number.isFinite(value) && value > 0 ? Math.round(value) : null;
+    }
+
+    function setRateDisplay(el, value) {
+      const isAvailable = value !== null;
+      const baseClasses = isAvailable
+        ? ["text-3xl", "sm:text-4xl", "font-bold", "text-gold-600", "dark:text-gold-400"]
+        : ["text-sm", "sm:text-base", "font-medium", "leading-7", "text-rose-500/75", "dark:text-rose-400/75"];
+      el.className = baseClasses.join(" ");
+      el.textContent = isAvailable ? fmt(value) : T[locale].price.na;
     }
 
     function updatePrices() {
-      // prices are Toman from API; apply margin on frontend
-      const p18 = toToman(Math.round(referencePrice * MULTIPLIER));
-      const pM = toToman(Math.round(referencePriceMelted * MULTIPLIER));
-      document.getElementById("price18k").textContent = fmt(p18);
-      document.getElementById("priceMelted").textContent = fmt(pM);
+      const p18 = getOfferRate("18k");
+      const pM = getOfferRate("melted");
+      setRateDisplay(document.getElementById("price18k"), p18);
+      setRateDisplay(document.getElementById("priceMelted"), pM);
     }
 
-    // Theme & Lang
-    document.getElementById("langBtn").onclick = () => {
-      locale = locale === "fa" ? "en" : "fa";
-      localStorage.setItem("itala-locale", locale);
-      applyLocale();
-    };
-    document.getElementById("themeBtn").onclick = () => {
-      theme = theme === "light" ? "dark" : "light";
-      localStorage.setItem("itala-theme", theme);
-      applyTheme();
-    };
+    function updatePriceStatus() {
+      const el = document.getElementById("priceUpdated");
+      const t = T[locale].price;
+      const p18 = getOfferRate("18k");
+      const pM = getOfferRate("melted");
+      const hasValidRate = p18 !== null && pM !== null;
 
-    // Category
-    let selectedCat = "18k";
-    document.querySelectorAll(".cat-btn").forEach(btn => {
-      btn.onclick = () => {
-        selectedCat = btn.dataset.cat;
-        document.querySelectorAll(".cat-btn").forEach(b => {
-          b.classList.remove("bg-gold-500", "text-white");
-          b.classList.add("bg-gold-50", "dark:bg-zinc-800");
-        });
-        btn.classList.add("bg-gold-500", "text-white");
-        btn.classList.remove("bg-gold-50", "dark:bg-zinc-800");
-      };
-    });
-
-    // Calculator
-    document.getElementById("calcBtn").onclick = () => {
-      const t = T[locale];
-      const w = parseFloat(document.getElementById("weightInput").value.replace(/,/g, "."));
-      const c = parseFloat(document.getElementById("competitorInput").value.replace(/,/g, "."));
-      if (isNaN(w) || w <= 0) return;
-
-      // All values in Toman – use selected category price
-      const base = selectedCat === "melted" ? referencePriceMelted : referencePrice;
-      const italaPerGram = Math.round(base * MULTIPLIER);
-      const italaTotal = Math.round(italaPerGram * w);
-      const competitorPerGram = isNaN(c) ? 0 : c;
-      const competitorTotal = isNaN(c) ? 0 : Math.round(competitorPerGram * w);
-      const diff = italaTotal - competitorTotal;
-
-      let betterHtml = "";
-      if (competitorTotal > 0) {
-        let msg, cls;
-        if (diff > 0) { msg = t.calculator.italaBetter; cls = "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300"; }
-        else if (diff < 0) { msg = t.calculator.competitorBetter; cls = "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300"; }
-        else { msg = t.calculator.equal; cls = "bg-zinc-100 dark:bg-zinc-800 muted"; }
-        betterHtml = `
-          <div class="flex justify-between"><span class="muted">${t.calculator.competitorTotal}</span><span class="font-semibold text-lg">${fmt(competitorTotal)} ${locale === "fa" ? "تومان" : "Toman"}</span></div>
-          <div class="rounded-xl p-4 text-center font-medium ${cls}">
-            ${msg}
-            ${diff !== 0 ? `<div class="mt-1 text-sm opacity-80">${t.calculator.difference}: ${fmt(Math.abs(diff))} ${locale === "fa" ? "تومان" : "Toman"}</div>` : ""}
-          </div>
-        `;
+      if (priceSourceStatus === "live" && priceReceivedAt && hasValidRate) {
+        const time = new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en-GB", { hour: "2-digit", minute: "2-digit" }).format(priceReceivedAt);
+        el.className = "text-xs muted";
+        el.textContent = t.updated + time;
+      } else if (priceSourceStatus === "error" || (priceSourceStatus === "live" && !hasValidRate)) {
+        el.className = "text-xs font-medium text-rose-500/75 dark:text-rose-400/75";
+        el.textContent = t.unavailable;
+      } else {
+        el.className = "text-xs muted";
+        el.textContent = t.loading;
       }
+    }
 
-      const box = document.getElementById("resultBox");
-      box.classList.remove("hidden");
-      box.innerHTML = `
-        <div class="flex justify-between"><span class="muted">${t.calculator.italaPrice}</span><span class="font-semibold text-lg">${fmt(italaPerGram)} ${locale === "fa" ? "تومان" : "Toman"}</span></div>
-        <div class="flex justify-between"><span class="muted">${t.calculator.italaTotal}</span><span class="font-bold text-xl text-gold-600 dark:text-gold-400">${fmt(italaTotal)} ${locale === "fa" ? "تومان" : "Toman"}</span></div>
-        ${betterHtml}
-      `;
-    };
+    function localDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
 
-    // Chart
+    function normalizeHistoryRecord(record) {
+      if (!record || typeof record !== "object") return null;
+      const rawPrice = Number(record.price ?? record.price18k ?? record.value);
+      if (!Number.isFinite(rawPrice) || rawPrice <= 0) return null;
+
+      let dateKey = null;
+      const rawDate = record.date ?? record.createdAt ?? record.created_at;
+      if (typeof rawDate === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(rawDate)) {
+        dateKey = rawDate;
+      }
+      let stamp = Number(record.timestamp ?? record.time);
+      if (Number.isFinite(stamp) && stamp > 0) {
+        if (stamp < 1e12) stamp *= 1000;
+      } else {
+        const parsed = rawDate ? new Date(rawDate).getTime() : NaN;
+        stamp = Number.isFinite(parsed) ? parsed : NaN;
+      }
+      if (!Number.isFinite(stamp)) return null;
+      if (!dateKey) dateKey = localDateKey(new Date(stamp));
+      return { timestamp: stamp, date: dateKey, price: rawPrice };
+    }
+
     function getChartData() {
-      if (!history.length) return [];
-      const sorted = [...history].sort((a, b) => a.timestamp - b.timestamp);
-      if (currentRange === "daily") {
-        return sorted.map(h => ({ time: h.date, value: toToman(h.price) }));
-      }
-      const map = new Map();
-      for (const h of sorted) {
-        const d = new Date(h.timestamp);
-        let key;
+      if (!history.length || !historyPriceBasis) return [];
+      const normalized = history.map(normalizeHistoryRecord).filter(Boolean)
+        .sort((a, b) => a.timestamp - b.timestamp);
+      if (!normalized.length) return [];
+
+      const latestByBucket = new Map();
+      for (const item of normalized) {
+        const d = new Date(item.timestamp);
+        let key = item.date;
         if (currentRange === "weekly") {
-          const day = d.getDay();
-          const diff = d.getDate() - day + (day === 0 ? -6 : 1);
-          const mon = new Date(d); mon.setDate(diff);
-          key = mon.toISOString().slice(0, 10);
-        } else {
+          const monday = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12);
+          const day = monday.getDay();
+          monday.setDate(monday.getDate() - ((day + 6) % 7));
+          key = localDateKey(monday);
+        } else if (currentRange === "monthly") {
           key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-01`;
         }
-        map.set(key, toToman(h.price));
+
+        let value;
+        if (historyPriceBasis === "reference18k") value = getOfferRate("18k", item.price);
+        else if (historyPriceBasis === "used18k") value = Math.round(item.price);
+        else value = null;
+        if (value !== null && value > 0) latestByBucket.set(key, value);
       }
-      return Array.from(map.entries()).map(([time, value]) => ({ time, value })).sort((a, b) => a.time.localeCompare(b.time));
+      return Array.from(latestByBucket, ([time, value]) => ({ time, value }))
+        .sort((a, b) => a.time.localeCompare(b.time));
     }
 
     function initChart() {
-      const container = document.getElementById("chartContainer");
-      container.innerHTML = "";
+      if (chart) {
+        chart.remove();
+        chart = null;
+        series = null;
+      }
+      chartContainer.innerHTML = "";
+      if (!history.length) {
+        chartContainer.innerHTML = `<div class="chart-empty">${T[locale].charts.empty}</div>`;
+        return;
+      }
+      if (!historyPriceBasis) {
+        chartContainer.innerHTML = `<div class="chart-empty">${T[locale].charts.basisUnknown}</div>`;
+        return;
+      }
+      if (typeof LightweightCharts === "undefined") {
+        chartContainer.innerHTML = `<div class="chart-empty">${T[locale].charts.libError}</div>`;
+        return;
+      }
       const isDark = theme === "dark";
-      chart = LightweightCharts.createChart(container, {
-        layout: { background: { type: "solid", color: "transparent" }, textColor: isDark ? "#a09a90" : "#6b6560", fontFamily: "Vazirmatn, Inter, sans-serif" },
-        grid: { vertLines: { color: isDark ? "#1f1f1f" : "#f0e9dc" }, horzLines: { color: isDark ? "#1f1f1f" : "#f0e9dc" } },
-        width: container.clientWidth,
-        height: 320,
+      chart = LightweightCharts.createChart(chartContainer, {
+        layout: {
+          background: { type: "solid", color: "transparent" },
+          textColor: isDark ? "#a09a90" : "#6b6560",
+          fontFamily: "Vazirmatn, Inter, sans-serif"
+        },
+        grid: {
+          vertLines: { color: isDark ? "#1f1f1f" : "#f0e9dc" },
+          horzLines: { color: isDark ? "#1f1f1f" : "#f0e9dc" }
+        },
+        width: chartContainer.clientWidth,
+        height: 300,
         rightPriceScale: { borderVisible: false },
         timeScale: { borderVisible: false },
         handleScroll: { vertTouchDrag: false }
       });
       series = chart.addAreaSeries({
+        priceFormat: {
+          type: "custom",
+          minMove: 1,
+          formatter: (price) => `${fmt(price)} ${locale === "fa" ? "تومان" : "Toman"}`
+        },
         lineColor: "#d4af37",
         topColor: "rgba(212,175,55,0.35)",
         bottomColor: "rgba(212,175,55,0.02)",
         lineWidth: 2
       });
       updateChart();
-      window.addEventListener("resize", () => chart && chart.applyOptions({ width: container.clientWidth }));
     }
 
     function updateChart() {
-      if (!series || !chart) return;
-      const data = getChartData();
-      if (data.length) {
-        series.setData(data);
-        chart.timeScale().fitContent();
+      if (!historyPriceBasis) {
+        if (chart) { chart.remove(); chart = null; series = null; }
+        chartContainer.innerHTML = `<div class="chart-empty">${T[locale].charts.basisUnknown}</div>`;
+        return;
       }
+      const data = getChartData();
+      if (!data.length) {
+        if (chart) {
+          chart.remove();
+          chart = null;
+          series = null;
+        }
+        chartContainer.innerHTML = `<div class="chart-empty">${T[locale].charts.empty}</div>`;
+        return;
+      }
+      if (!series || !chart) {
+        initChart();
+        return;
+      }
+      series.setData(data);
+      chart.timeScale().fitContent();
     }
 
-    document.querySelectorAll(".range-btn").forEach(btn => {
-      btn.onclick = () => {
+    document.getElementById("langBtn").addEventListener("click", () => {
+      locale = locale === "fa" ? "en" : "fa";
+      localStorage.setItem("itala-locale", locale);
+      applyLocale();
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      theme = theme === "light" ? "dark" : "light";
+      localStorage.setItem("itala-theme", theme);
+      applyTheme();
+    });
+
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedCat = btn.dataset.cat;
+        syncCategoryButtons();
+      });
+    });
+
+    competitorInput.addEventListener("input", (e) => {
+      const raw = toEnglishDigits(e.target.value).replace(/[^\d]/g, "");
+      e.target.value = raw ? Number(raw).toLocaleString("en-US") : "";
+    });
+
+    document.getElementById("calcBtn").addEventListener("click", () => {
+      const t = T[locale].calculator;
+      const w = parseWeight(weightInput.value);
+      const competitorRaw = toEnglishDigits(competitorInput.value).replace(/[^\d]/g, "");
+      const c = competitorRaw ? Number(competitorRaw) : NaN;
+      const error = document.getElementById("calcError");
+      const box = document.getElementById("resultBox");
+
+      error.classList.add("hidden");
+      if (!Number.isFinite(w) || w <= 0) {
+        box.classList.add("hidden");
+        error.textContent = t.enterWeight;
+        error.classList.remove("hidden");
+        return;
+      }
+
+      const italaPerGram = getOfferRate(selectedCat);
+      if (italaPerGram === null) {
+        box.classList.add("hidden");
+        error.textContent = t.noPrice;
+        error.classList.remove("hidden");
+        return;
+      }
+
+      const italaTotal = Math.round(italaPerGram * w);
+      const hasCompetitor = Number.isFinite(c) && c > 0;
+      const competitorTotal = hasCompetitor ? Math.round(c * w) : 0;
+      const diff = italaTotal - competitorTotal;
+
+      let comparisonHtml = "";
+      if (hasCompetitor) {
+        const msg = diff > 0 ? t.italaBetter : diff < 0 ? t.competitorBetter : t.equal;
+        const cls = diff > 0 ? "text-emerald-700 dark:text-emerald-300" : diff < 0 ? "text-amber-700 dark:text-amber-300" : "muted";
+        comparisonHtml = `
+          <div class="flex justify-between gap-2 text-xs sm:text-sm"><span class="muted">${t.competitorTotal}</span><strong class="text-left">${fmt(competitorTotal)} ${t.currency}</strong></div>
+          <div class="rounded-lg bg-[var(--bg)] p-3 text-center">
+            <p class="text-xs sm:text-sm font-bold ${cls}">${msg}</p>
+            ${diff !== 0 ? `<p class="mt-1 text-xs muted">${t.difference}: ${fmt(Math.abs(diff))} ${t.currency}</p>` : ""}
+          </div>`;
+      }
+
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div class="flex justify-between gap-2 text-xs sm:text-sm"><span class="muted">${t.italaPrice}</span><strong class="text-left">${fmt(italaPerGram)} ${t.currency}</strong></div>
+        <div class="rounded-xl border border-gold-400/50 bg-gold-50/60 dark:bg-zinc-900 p-3">
+          <p class="text-xs muted mb-0.5">${t.italaTotal}</p>
+          <p class="text-lg sm:text-xl font-bold text-gold-700 dark:text-gold-300">${fmt(italaTotal)} ${t.currency}</p>
+        </div>
+        ${comparisonHtml}
+        <p class="muted text-[11px] leading-5">${t.estimate}</p>
+        <a href="tel:09015043008" class="gold-button block text-center rounded-lg py-2 text-xs sm:text-sm font-bold">${t.arrangeCall}</a>
+      `;
+    });
+
+    document.querySelectorAll(".range-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
         currentRange = btn.dataset.range;
-        document.querySelectorAll(".range-btn").forEach(b => {
+        document.querySelectorAll(".range-btn").forEach((b) => {
           b.classList.remove("bg-gold-500", "text-white");
           b.classList.add("bg-gold-50", "dark:bg-zinc-800");
         });
         btn.classList.add("bg-gold-500", "text-white");
         btn.classList.remove("bg-gold-50", "dark:bg-zinc-800");
         updateChart();
-      };
+      });
     });
 
-    // Load data from Cloudflare Worker (Nerkh-backed)
+    window.addEventListener("resize", () => {
+      if (chart) chart.applyOptions({ width: chartContainer.clientWidth });
+    });
+
+    if (window.matchMedia) {
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+      const onSystemThemeChange = (e) => {
+        if (!localStorage.getItem("itala-theme")) {
+          theme = e.matches ? "dark" : "light";
+          applyTheme();
+        }
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onSystemThemeChange);
+      else if (mq.addListener) mq.addListener(onSystemThemeChange);
+    }
+
+    async function fetchApi(url, timeoutMs = 15000) {
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { cache: "no-store", signal: controller.signal });
+      } finally {
+        window.clearTimeout(timeoutId);
+      }
+    }
+
+    async function loadPrice() {
+      if (priceRequestInFlight) return;
+      priceRequestInFlight = true;
+      try {
+        const res = await fetchApi(`${API_BASE}/api/price`);
+        if (!res.ok) throw new Error(`Price API HTTP ${res.status}`);
+        const data = await res.json();
+        const rawReference = data?.price18k ?? data?.price;
+        const nextReference = Number(rawReference);
+        const usedRate = Number.isFinite(nextReference) && nextReference > 0
+          ? getOfferRate("18k", nextReference) : null;
+        const meltedRate = Number.isFinite(nextReference) && nextReference > 0
+          ? getOfferRate("melted", nextReference) : null;
+        if (usedRate === null || meltedRate === null) {
+          throw new Error("Price API returned an invalid 18k reference price");
+        }
+
+        // Commit both rates together only after the single reference value is validated.
+        referencePrice = nextReference;
+        priceReceivedAt = new Date();
+        priceSourceStatus = "live";
+      } catch (error) {
+        console.warn("Price API unavailable; no local fallback is used.", error);
+        referencePrice = null;
+        priceReceivedAt = null;
+        priceSourceStatus = "error";
+      } finally {
+        priceRequestInFlight = false;
+        updatePrices();
+        updatePriceStatus();
+      }
+    }
+
+    async function loadHistory() {
+      if (historyRequestInFlight) return;
+      historyRequestInFlight = true;
+      try {
+        const res = await fetchApi(`${API_BASE}/api/history`);
+        if (!res.ok) throw new Error(`History API HTTP ${res.status}`);
+        const data = await res.json();
+        const records = Array.isArray(data?.history) ? data.history : [];
+        const basis = String(data?.priceBasis ?? data?.price_basis ?? data?.historyPriceBasis ?? "").toLowerCase();
+
+        // The API must identify whether stored values are raw 18k reference rates
+        // or already-converted second-hand buying rates. Never guess the basis.
+        let detectedBasis = null;
+        if (["reference18k", "reference_18k", "api18k", "raw18k", "market18k"].includes(basis)) {
+          detectedBasis = "reference18k";
+        } else if (["used18k", "secondhand18k", "second_hand_18k", "buying18k"].includes(basis)) {
+          detectedBasis = "used18k";
+        }
+
+        const validRecords = records.map(normalizeHistoryRecord).filter(Boolean);
+        if (!validRecords.length) throw new Error("History API returned no valid records");
+        history = validRecords;
+        historyPriceBasis = detectedBasis;
+      } catch (error) {
+        console.warn("History API unavailable or its price basis is unspecified.", error);
+        history = [];
+        historyPriceBasis = null;
+      } finally {
+        historyRequestInFlight = false;
+        if (chart) { chart.remove(); chart = null; series = null; }
+        initChart();
+      }
+    }
+
     async function load() {
-      // Current price
-      try {
-        const res = await fetch(`${API_BASE}/api/price`);
-        if (res.ok) {
-          const data = await res.json();
-          const p18 = Number(data.price18k || data.price);
-          const pM = Number(data.priceMelted || data.price18k || data.price);
-          if (p18 > 0) referencePrice = p18;
-          if (pM > 0) referencePriceMelted = pM;
-        }
-      } catch (e) {
-        console.warn("Price API failed, trying local fallback", e);
-        try {
-          const res = await fetch("./data/price.txt");
-          const txt = await res.text();
-          const p = parseInt(txt.replace(/[^\d]/g, ""), 10);
-          // Old local file was stored as "Rial-style" (Toman × 10)
-          if (!isNaN(p) && p > 0) referencePrice = Math.round(p / 10);
-        } catch {}
-      }
-
-      // History
-      try {
-        const res = await fetch(`${API_BASE}/api/history`);
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data.history) && data.history.length) {
-            history = data.history;
-          }
-        }
-      } catch (e) {
-        console.warn("History API failed, trying local fallback", e);
-      }
-      if (!history.length) {
-        try {
-          const res = await fetch("./data/price-history.json");
-          const raw = await res.json();
-          // Convert old Rial-style history to Toman if values look like old scale
-          history = raw.map(h => ({
-            ...h,
-            price: h.price > 100000000 ? Math.round(h.price / 10) : h.price
-          }));
-        } catch {
-          history = [{ date: new Date().toISOString().slice(0,10), timestamp: Date.now(), price: referencePrice }];
-        }
-      }
-
+      syncCategoryButtons();
       applyLocale();
       applyTheme();
-      initChart();
+      await Promise.all([loadPrice(), loadHistory()]);
     }
 
     load();
+    // Refresh prices and history every 60 seconds; in-flight guards prevent overlap.
+    window.setInterval(() => {
+      loadPrice();
+      loadHistory();
+    }, 60000);
   </script>
 </body>
 </html>
