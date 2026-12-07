@@ -14,6 +14,7 @@ const MAZANEH_TO_GRAM_18K = 4.3318; // standard conversion to per-gram 18k
 const HISTORY_KEY = "price_history";
 const CURRENT_KEY = "current_price";
 const MAX_HISTORY_DAYS = 365;
+const CACHE_TTL_MS = 60 * 1000;
 
 export default {
   async fetch(request, env, ctx) {
@@ -73,7 +74,7 @@ async function handlePrice(env, ctx) {
       if (
         cached &&
         cached.price18k &&
-        Date.now() - (cached.fetchedAt || 0) < 10 * 60 * 1000
+        Date.now() - (cached.fetchedAt || 0) < CACHE_TTL_MS
       ) {
         return formatPrice(cached);
       }
@@ -111,17 +112,29 @@ function formatPrice(data) {
 
 async function handleHistory(env) {
   if (!env.PRICES_KV) {
-    return { history: [], count: 0, unit: "toman", warning: "KV not bound" };
+    return {
+      history: [],
+      count: 0,
+      unit: "toman",
+      priceBasis: "reference18k",
+      warning: "KV not bound",
+    };
   }
   try {
     const history =
       (await env.PRICES_KV.get(HISTORY_KEY, { type: "json" })) || [];
-    return { history, count: history.length, unit: "toman" };
+    return {
+      history,
+      count: history.length,
+      unit: "toman",
+      priceBasis: "reference18k",
+    };
   } catch (e) {
     return {
       history: [],
       count: 0,
       unit: "toman",
+      priceBasis: "reference18k",
       error: String(e.message || e),
     };
   }
@@ -147,36 +160,42 @@ async function fetchOne(env, symbol) {
 
   if (!res.ok) {
     const text = await res.text().catch(() => "");
-    throw new Error(`Nerkh ${symbol} → ${res.status}: ${text.slice(0, 250)}`);
+    throw new Error(`Nerkh ${symbol} -> ${res.status}: ${text.slice(0, 250)}`);
   }
 
   const body = await res.json();
-  const prices = body?.data?.prices;
-  if (!prices) {
-    throw new Error(
-      `Unexpected Nerkh response for ${symbol}: ` +
-        JSON.stringify(body).slice(0, 300)
-    );
-  }
+  const node =
+    body?.data?.prices?.[symbol] ??
+    body?.data?.prices ??
+    body?.data?.[symbol] ??
+    body?.data ??
+    body;
 
-  const currentStr =
-    prices.current ??
-    prices[symbol]?.current ??
+  const rawCandidate =
+    node?.current ??
+    node?.price ??
+    node?.value ??
+    body?.data?.prices?.current ??
     null;
 
-  const value = parseInt(String(currentStr || "").replace(/[^\d]/g, ""), 10);
-  if (!value || isNaN(value)) {
+  const cleanNumStr = String(rawCandidate ?? "")
+    .trim()
+    .split(".")[0]
+    .replace(/[^\d]/g, "");
+
+  const value = parseInt(cleanNumStr, 10);
+  if (!value || Number.isNaN(value)) {
     throw new Error(
-      `Could not parse ${symbol}. prices: ` +
-        JSON.stringify(prices).slice(0, 250)
+      `Could not parse ${symbol}. response: ` +
+        JSON.stringify(body).slice(0, 300)
     );
   }
 
   return {
     value,
-    updated: prices.update || prices[symbol]?.update || null,
+    updated: node?.update || body?.data?.prices?.update || null,
     ch_24h_percent:
-      prices.ch_24h_percent ?? prices[symbol]?.ch_24h_percent ?? null,
+      node?.ch_24h_percent ?? body?.data?.prices?.ch_24h_percent ?? null,
   };
 }
 
