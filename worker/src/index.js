@@ -1,6 +1,6 @@
 /**
  * ITALA Price API – Cloudflare Worker
- * Proxies Nerkh API v2 (token stays in secret) and keeps live price history in KV.
+ * Proxies Nerkh API (token stays secret) and keeps live price history in KV.
  *
  * - GOLD18K  → price per gram of 18-karat gold (Toman)
  * - MAZANEH  → traditional melted-gold quote (مظنه, per mesghal of 705)
@@ -13,7 +13,6 @@ const SYMBOL_MELTED = "MAZANEH"; // مظنه = reference for طلای آب‌ش�
 const MAZANEH_TO_GRAM_18K = 4.3318; // standard conversion to per-gram 18k
 const HISTORY_KEY = "price_history";
 const CURRENT_KEY = "current_price";
-const CACHE_TTL_MS = 10 * 60 * 1000;
 const MAX_HISTORY_DAYS = 365;
 
 export default {
@@ -51,6 +50,7 @@ export default {
         {
           error: "Internal error",
           message: String(err?.message || err),
+          stack: err?.stack ? String(err.stack).slice(0, 500) : null,
         },
         500
       );
@@ -66,20 +66,6 @@ export default {
   },
 };
 
-function parsePositiveNumber(raw) {
-  if (typeof raw === "number") {
-    return Number.isFinite(raw) && raw > 0 ? raw : null;
-  }
-  if (typeof raw === "string") {
-    const cleaned = raw.replace(/,/g, "").trim();
-    const num = Number(cleaned);
-    if (Number.isFinite(num) && num > 0) return num;
-    const digitsOnly = Number(raw.replace(/[^\d]/g, ""));
-    return Number.isFinite(digitsOnly) && digitsOnly > 0 ? digitsOnly : null;
-  }
-  return null;
-}
-
 async function handlePrice(env, ctx) {
   if (env.PRICES_KV) {
     try {
@@ -87,7 +73,7 @@ async function handlePrice(env, ctx) {
       if (
         cached &&
         cached.price18k &&
-        Date.now() - (cached.fetchedAt || 0) < CACHE_TTL_MS
+        Date.now() - (cached.fetchedAt || 0) < 10 * 60 * 1000
       ) {
         return formatPrice(cached);
       }
@@ -125,29 +111,17 @@ function formatPrice(data) {
 
 async function handleHistory(env) {
   if (!env.PRICES_KV) {
-    return {
-      history: [],
-      count: 0,
-      unit: "toman",
-      priceBasis: "reference18k",
-      warning: "KV not bound",
-    };
+    return { history: [], count: 0, unit: "toman", warning: "KV not bound" };
   }
   try {
     const history =
       (await env.PRICES_KV.get(HISTORY_KEY, { type: "json" })) || [];
-    return {
-      history,
-      count: history.length,
-      unit: "toman",
-      priceBasis: "reference18k",
-    };
+    return { history, count: history.length, unit: "toman" };
   } catch (e) {
     return {
       history: [],
       count: 0,
       unit: "toman",
-      priceBasis: "reference18k",
       error: String(e.message || e),
     };
   }
@@ -161,16 +135,19 @@ async function fetchOne(env, symbol) {
     );
   }
 
-  const res = await fetch(`${NERKH_BASE}/v2/prices/json/gold/${symbol}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: "application/json",
-    },
-  });
+  const res = await fetch(
+    `${NERKH_BASE}/v2/prices/json/gold/${symbol}`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/json",
+      },
+    }
+  );
 
   if (!res.ok) {
     const text = await res.text().catch(() => "");
-    throw new Error(`Nerkh ${symbol} -> ${res.status}: ${text.slice(0, 250)}`);
+    throw new Error(`Nerkh ${symbol} → ${res.status}: ${text.slice(0, 250)}`);
   }
 
   const body = await res.json();
@@ -182,10 +159,13 @@ async function fetchOne(env, symbol) {
     );
   }
 
-  const currentRaw = prices.current ?? prices[symbol]?.current ?? null;
-  const value = parsePositiveNumber(currentRaw);
+  const currentStr =
+    prices.current ??
+    prices[symbol]?.current ??
+    null;
 
-  if (!value) {
+  const value = parseInt(String(currentStr || "").replace(/[^\d]/g, ""), 10);
+  if (!value || isNaN(value)) {
     throw new Error(
       `Could not parse ${symbol}. prices: ` +
         JSON.stringify(prices).slice(0, 250)
@@ -193,32 +173,27 @@ async function fetchOne(env, symbol) {
   }
 
   return {
-    value: Math.round(value),
-    updated: prices.update || prices[symbol]?.update || body?.data?.date || null,
+    value,
+    updated: prices.update || prices[symbol]?.update || null,
     ch_24h_percent:
       prices.ch_24h_percent ?? prices[symbol]?.ch_24h_percent ?? null,
   };
 }
 
 async function fetchFromNerkh(env) {
-  const g18 = await fetchOne(env, SYMBOL_18K);
+  const [g18, maz] = await Promise.all([
+    fetchOne(env, SYMBOL_18K),
+    fetchOne(env, SYMBOL_MELTED),
+  ]);
 
-  let maz = null;
-  try {
-    maz = await fetchOne(env, SYMBOL_MELTED);
-  } catch (err) {
-    console.warn("MAZANEH fetch failed, continuing with GOLD18K:", err);
-  }
-
-  const priceMeltedPerGram = maz
-    ? Math.round(maz.value / MAZANEH_TO_GRAM_18K)
-    : Math.round(g18.value * 0.99);
+  // Convert مظنه (per mesghal 705) → approx. per-gram 18k equivalent
+  const priceMeltedPerGram = Math.round(maz.value / MAZANEH_TO_GRAM_18K);
 
   return {
     price18k: g18.value,
     priceMelted: priceMeltedPerGram,
-    mazaneh: maz ? maz.value : null,
-    updated: g18.updated || maz?.updated || null,
+    mazaneh: maz.value,
+    updated: g18.updated || maz.updated,
     ch_24h_percent: g18.ch_24h_percent,
     fetchedAt: Date.now(),
   };
@@ -237,6 +212,7 @@ async function updatePriceAndHistory(env, alreadyFetched = null) {
   const today = new Date().toISOString().slice(0, 10);
   const last = history[history.length - 1];
 
+  // Store 18k price in history (main series for the chart)
   if (!last || last.date !== today) {
     history.push({
       date: today,
