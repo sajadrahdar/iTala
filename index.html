@@ -546,7 +546,6 @@
     const competitorInput = document.getElementById("competitorInput");
     const chartContainer = document.getElementById("chartContainer");
 
-    const toToman = (n) => Math.round(Number(n) || 0);
     const fmt = (n) => new Intl.NumberFormat(locale === "fa" ? "fa-IR" : "en-US").format(Math.round(n));
 
     function getTranslation(obj, path) {
@@ -707,7 +706,7 @@
 
       let dateKey = null;
       const rawDate = record.date ?? record.createdAt ?? record.created_at;
-      if (typeof rawDate === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(rawDate)) {
+      if (typeof rawDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
         dateKey = rawDate;
       }
       let stamp = Number(record.timestamp ?? record.time);
@@ -959,7 +958,6 @@
           throw new Error("Price API returned an invalid 18k reference price");
         }
 
-        // Commit both rates together only after the single reference value is validated.
         referencePrice = nextReference;
         priceReceivedAt = new Date();
         priceSourceStatus = "live";
@@ -985,8 +983,6 @@
         const records = Array.isArray(data?.history) ? data.history : [];
         const basis = String(data?.priceBasis ?? data?.price_basis ?? data?.historyPriceBasis ?? "").toLowerCase();
 
-        // The API must identify whether stored values are raw 18k reference rates
-        // or already-converted second-hand buying rates. Never guess the basis.
         let detectedBasis = null;
         if (["reference18k", "reference_18k", "api18k", "raw18k", "market18k"].includes(basis)) {
           detectedBasis = "reference18k";
@@ -1017,7 +1013,6 @@
     }
 
     load();
-    // Refresh prices and history every 60 seconds; in-flight guards prevent overlap.
     window.setInterval(() => {
       loadPrice();
       loadHistory();
