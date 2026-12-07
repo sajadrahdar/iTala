@@ -4,8 +4,8 @@ compatibility_date = "2024-11-01"
 
 [[kv_namespaces]]
 binding = "PRICES_KV"
-id = "83217fd94eca46558f9f2f45f076506b"
-preview_id = "32041cc39b624de8962ffbb7e8db5125"
+id = "3c7a1174e4a9469bad465dd1fcc62664"
+preview_id = "3c7a1174e4a9469bad465dd1fcc62664"
 
 [triggers]
 crons = ["0 * * * *"]
