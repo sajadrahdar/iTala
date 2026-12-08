@@ -113,6 +113,45 @@
       #chartContainer { height: 265px !important; }
     }
     @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+  
+    .calc-result-wrap { display: flex; flex-direction: column; gap: 0.75rem; }
+    .calc-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.86rem; color: var(--muted); }
+    .calc-row strong { color: var(--fg); font-weight: 700; }
+    .calc-payout-box { background: color-mix(in srgb, var(--gold) 7%, var(--card)); border: 1px solid color-mix(in srgb, var(--gold) 32%, var(--border)); border-radius: 1rem; padding: 0.95rem 1rem; }
+    .calc-payout-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 0.35rem; }
+    .calc-payout-amount-line { display: flex; align-items: baseline; justify-content: flex-start; gap: 0.4rem; }
+    .calc-payout-num { font-size: 1.32rem; font-weight: 800; color: var(--gold-deep); line-height: 1.3; }
+    .calc-payout-num.is-green { color: #059669; }
+    .dark .calc-payout-num.is-green { color: #34d399; }
+    .calc-payout-unit { font-size: 0.84rem; font-weight: 700; color: var(--muted); }
+    .calc-payout-sub { font-size: 0.74rem; color: var(--muted); margin-top: 0.4rem; line-height: 1.5; }
+    .calc-adv-box { border-radius: 1rem; padding: 0.9rem 1rem; text-align: center; border: 1px solid rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.11); }
+    .dark .calc-adv-box { background: rgba(16, 185, 129, 0.15); border-color: rgba(52, 211, 153, 0.38); }
+    .calc-adv-box.is-white { background: #ffffff; border-color: var(--border); }
+    .dark .calc-adv-box.is-white { background: var(--card); border-color: var(--border); }
+    .calc-adv-title { font-size: 0.9rem; font-weight: 800; color: #047857; margin-bottom: 0.55rem; }
+    .dark .calc-adv-title { color: #34d399; }
+    .calc-adv-box.is-white .calc-adv-title { color: var(--fg); }
+    .calc-pills { display: flex; align-items: center; justify-content: center; gap: 0.55rem; flex-wrap: wrap; margin-bottom: 0.45rem; }
+    .calc-pill { font-size: 1rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 9999px; background: rgba(16, 185, 129, 0.18); color: #047857; direction: ltr; display: inline-block; }
+    .dark .calc-pill { background: rgba(52, 211, 153, 0.18); color: #34d399; }
+    .calc-adv-box.is-white .calc-pill { background: var(--bg); color: var(--fg); border: 1px solid var(--border); }
+    .calc-adv-sub { font-size: 0.78rem; color: var(--muted); line-height: 1.55; }
+    .calc-adv-sub.is-bold-black { font-weight: 700; color: #000000; }
+    .dark .calc-adv-sub.is-bold-black { color: var(--fg); }
+    .calc-adv-sub.is-red { color: #dc2626; font-weight: 500; }
+    .dark .calc-adv-sub.is-red { color: #f87171; }
+    .calc-trust-wrap { margin: 0.35rem 0 0.15rem; }
+    .calc-trust-top { display: grid; grid-template-columns: max-content max-content; justify-content: center; gap: 0.35rem; align-items: center; }
+    .calc-trust-item { display: flex; align-items: center; justify-content: flex-start; gap: 0.4rem; font-size: 0.78rem; font-weight: 600; color: var(--fg); line-height: 1.45; }
+    .calc-trust-bottom { display: flex; align-items: center; justify-content: center; gap: 0.45rem; margin-top: 0.65rem; font-size: 0.82rem; font-weight: 700; color: var(--fg); text-align: center; line-height: 1.45; }
+    .calc-trust-icon { width: 1.15rem; height: 1.15rem; min-width: 1.15rem; color: #059669; display: inline-flex; align-items: center; justify-content: center; }
+    .dark .calc-trust-icon { color: #34d399; }
+    .calc-consult-cta { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; width: 100%; padding: 0.68rem 1rem; border-radius: 0.95rem; background: color-mix(in srgb, var(--gold) 16%, var(--card)); border: 1px solid color-mix(in srgb, var(--gold) 42%, var(--border)); color: var(--gold-deep); text-align: center; transition: background .2s, border-color .2s; }
+    .calc-consult-cta:hover { background: color-mix(in srgb, var(--gold) 24%, var(--card)); }
+    .calc-consult-main { font-size: 0.92rem; font-weight: 700; line-height: 1.4; }
+    .calc-consult-sub { font-size: 0.7rem; font-weight: 600; opacity: 0.88; line-height: 1.4; }
+
   </style>
 </head>
 <body class="min-h-screen antialiased">
@@ -189,15 +228,21 @@
             </div>
           </div>
           <div>
-            <label for="weightInput" class="block text-xs sm:text-sm font-medium mb-2" data-i18n="calculator.weight">وزن (گرم)</label>
-            <input id="weightInput" type="text" inputmode="decimal" autocomplete="off" placeholder="مثال: ۱۲.۵۲۰" aria-describedby="weightHelp" class="w-full rounded-xl border border-[var(--border)] bg-transparent px-4 py-3 text-base focus:border-gold-500" />
-            <p id="weightHelp" class="muted text-xs mt-1" data-i18n="calculator.weightHelp">می‌توانید از اعداد فارسی یا انگلیسی استفاده کنید.</p>
+            <label for="weightInput" class="block text-xs sm:text-sm font-bold mb-2" data-i18n="calculator.weight">وزن تقریبی طلای خود را وارد کنید</label>
+            <div class="flex items-center justify-end gap-4 w-full rounded-2xl border border-[var(--border)] bg-[var(--bg)] px-5 py-3.5 focus-within:border-gold-500 focus-within:ring-2 focus-within:ring-gold-500/25 transition">
+              <input id="weightInput" type="text" inputmode="decimal" autocomplete="off" dir="ltr" placeholder="" aria-describedby="weightHelp" class="w-28 sm:w-36 bg-transparent text-left text-base sm:text-lg font-bold text-[var(--fg)] focus:outline-none" />
+              <span id="weightUnitTag" class="text-sm font-semibold muted select-none shrink-0">گرم</span>
+            </div>
+            <p id="weightHelp" class="muted text-xs mt-1.5" data-i18n="calculator.weightHelp">می‌توانید از اعداد فارسی یا انگلیسی استفاده کنید.</p>
           </div>
           <div>
-            <label for="competitorInput" class="block text-xs sm:text-sm font-medium mb-2" data-i18n="calculator.competitor">قیمت پیشنهادی خریدار دیگر (اختیاری؛ هر گرم به تومان)</label>
-            <input id="competitorInput" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="مثلاً ۲۴,۸۰۰,۰۰۰" class="w-full rounded-xl border border-[var(--border)] bg-transparent px-4 py-3 text-base focus:border-gold-500" />
+            <label for="competitorInput" class="block text-xs sm:text-sm font-bold mb-2" data-i18n="calculator.competitor">قیمت پیشنهادی خریدار دیگر (اختیاری؛ هر گرم به تومان)</label>
+            <div class="flex items-center justify-end gap-4 w-full rounded-2xl border border-[var(--border)] bg-[var(--bg)] px-5 py-3.5 focus-within:border-gold-500 focus-within:ring-2 focus-within:ring-gold-500/25 transition">
+              <input id="competitorInput" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" dir="ltr" placeholder="" class="w-36 sm:w-44 bg-transparent text-left text-base sm:text-lg font-bold text-[var(--fg)] focus:outline-none" />
+              <span id="competitorUnitTag" class="text-sm font-semibold muted select-none shrink-0">تومان</span>
+            </div>
           </div>
-          <button id="calcBtn" type="button" class="gold-button w-full rounded-2xl py-3.5 text-base font-bold transition" data-i18n="calculator.calculate">محاسبه ارزش طلا</button>
+          <button id="calcBtn" type="button" class="gold-button w-full rounded-2xl py-3.5 text-base font-bold transition" data-i18n="calculator.calculate">محاسبه ارزش طلای من</button>
           <p id="calcError" class="hidden text-xs text-red-600 dark:text-red-400" role="alert"></p>
           <div id="resultBox" class="hidden mt-4 space-y-3 border-t border-[var(--border)] pt-4" aria-live="polite"></div>
         </div>
@@ -338,25 +383,34 @@
           na: "نرخ در دسترس نیست،صفحه را رفرش کنید"
         },
         calculator: {
-          title: "قبل از فروش، ببینید چقدر دریافت می‌کنید",
+          title: "محاسبه‌گر هوشمند ارزش طلا",
           subtitle: "وزن طلا را وارد کنید تا پیشنهاد اولیه آی‌طلا را محاسبه کنید؛ در صورت تمایل، با پیشنهاد خریدار دیگر هم مقایسه کنید.",
           category: "نوع طلا",
           cat18k: "طلای ۱۸ عیار",
           catMelted: "طلای آب‌شده",
-          weight: "وزن (گرم)",
-          weightPlaceholder: "مثال: ۱۲.۵۲۰",
+          weight: "وزن تقریبی طلای خود را وارد کنید",
+          weightPlaceholder: "",
           weightHelp: "می‌توانید از اعداد فارسی یا انگلیسی استفاده کنید.",
           competitor: "قیمت پیشنهادی خریدار دیگر (اختیاری؛ هر گرم به تومان)",
-          competitorPlaceholder: "مثلاً ۲۴,۸۰۰,۰۰۰",
-          calculate: "محاسبه ارزش طلا",
+          competitorPlaceholder: "",
+          calculate: "محاسبه ارزش طلای من",
           currency: "تومان",
           italaPrice: "نرخ پیشنهادی آی‌طلا (هر گرم)",
-          italaTotal: "مبلغ برآوردی آی‌طلا",
+          italaTotal: "مبلغ دریافتی شما از آی‌طلا",
+          payoutSubnote: "بر اساس وزن تقریبی شما و نرخ این لحظه طلا",
           competitorTotal: "مبلغ پیشنهادی خریدار دیگر",
           difference: "اختلاف مبلغ پیشنهادی",
-          italaBetter: "پیشنهاد اولیه آی‌طلا بالاتر است",
-          competitorBetter: "پیشنهاد خریدار دیگر بالاتر است",
-          equal: "هر دو پیشنهاد برابر هستند",
+          italaBetter: "پیشنهاد آی‌طلا در این مقایسه بالاتر است.",
+          competitorBetter: "پیشنهاد خریدار دیگر در این مقایسه بالاتر است.",
+          equal: "هر دو پیشنهاد تقریباً برابر هستند.",
+          lossWarning: "در صورت فروش با نرخ پایین‌تر،این مبلغ را از دست می دهید",
+          competitorBetterNote: "<strong>شفافیت وزن کشی</strong> و نحوه تسویه حساب را حتما بررسی کنید",
+          equalNote: "شرایط بررسی، <strong>شفافیت وزن کشی</strong> و تسویه را مقایسه کنید.",
+          trustWeighing: "وزن‌کشی در حضور شما",
+          trustKarat: "بررسی عیار در حضور شما",
+          trustAgreement: "تعیین مبلغ نهایی با توافق طرفین",
+          consultCtaHtml: "جهت <strong>مشاوره</strong> و استعلام تماس بگیرید",
+          consultCtaSub: "بدون نیاز به فروش قطعی؛ فقط مشاوره و بررسی سریع",
           enterWeight: "لطفاً وزن معتبر و بزرگ‌تر از صفر وارد کنید.",
           noPrice: "در حال حاضر نرخ معتبر برای محاسبه در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید.",
           estimate: "این محاسبه تقریبی است و مبلغ قطعی پس از بررسی وزن و عیار و توافق طرفین مشخص می‌شود.",
@@ -582,6 +636,10 @@
       document.getElementById("langBtn").textContent = t.lang;
       weightInput.placeholder = t.calculator.weightPlaceholder;
       competitorInput.placeholder = t.calculator.competitorPlaceholder;
+      const wTag = document.getElementById("weightUnitTag");
+      const cTag = document.getElementById("competitorUnitTag");
+      if (wTag) wTag.textContent = locale === "fa" ? "گرم" : "g";
+      if (cTag) cTag.textContent = t.calculator.currency;
 
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const val = getTranslation(t, el.dataset.i18n);
@@ -843,10 +901,69 @@
       });
     });
 
-    competitorInput.addEventListener("input", (e) => {
-      const raw = toEnglishDigits(e.target.value).replace(/[^\d]/g, "");
-      e.target.value = raw ? Number(raw).toLocaleString("en-US") : "";
+    function localizeDigits(str) {
+      if (locale !== "fa") return str;
+      return String(str).replace(/[0-9]/g, (d) => ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"][Number(d)]);
+    }
+
+    function applyFormattedInput(inputEl, formatterFn) {
+      const prevLen = inputEl.value.length;
+      const selStart = inputEl.selectionStart ?? prevLen;
+      const digitsBeforeCursor = toEnglishDigits(inputEl.value.slice(0, selStart)).replace(/[^\d.]/g, "").length;
+
+      const nextVal = formatterFn(inputEl.value);
+      inputEl.value = nextVal;
+
+      if (document.activeElement === inputEl && typeof inputEl.setSelectionRange === "function") {
+        let count = 0;
+        let pos = nextVal.length;
+        for (let i = 0; i < nextVal.length; i++) {
+          const ch = toEnglishDigits(nextVal[i]);
+          if (/[\d.]/.test(ch)) {
+            count++;
+            if (count === digitsBeforeCursor) {
+              pos = i + 1;
+              break;
+            }
+          }
+        }
+        if (digitsBeforeCursor === 0) pos = 0;
+        inputEl.setSelectionRange(pos, pos);
+      }
+    }
+
+    weightInput.addEventListener("input", (e) => {
+      applyFormattedInput(e.target, (val) => {
+        const normalized = toEnglishDigits(val).replace(/[^\d.]/g, "");
+        const parts = normalized.split(".");
+        const clean = parts.length > 1 ? `${parts[0]}.${parts.slice(1).join("")}` : parts[0];
+        return localizeDigits(clean);
+      });
     });
+
+    competitorInput.addEventListener("input", (e) => {
+      applyFormattedInput(e.target, (val) => {
+        const raw = toEnglishDigits(val).replace(/[^\d]/g, "");
+        if (!raw) return "";
+        const formatted = Number(raw).toLocaleString("en-US");
+        return localizeDigits(formatted);
+      });
+    });
+
+    function formatSignedNumber(num) {
+      const sign = num > 0 ? "+" : num < 0 ? "-" : "";
+      const absStr = new Intl.NumberFormat(locale === "fa" ? "fa-IR" : "en-US").format(Math.abs(Math.round(num)));
+      return `${sign}${absStr}`;
+    }
+
+    function formatSignedPercent(pctVal) {
+      const sign = pctVal > 0 ? "+" : pctVal < 0 ? "-" : "";
+      const absFixed = Math.abs(pctVal).toFixed(2);
+      const formattedDigits = locale === "fa"
+        ? absFixed.replace(/[0-9]/g, (d) => ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"][Number(d)])
+        : absFixed;
+      return locale === "fa" ? `${sign}${formattedDigits}٪` : `${sign}${formattedDigits}%`;
+    }
 
     document.getElementById("calcBtn").addEventListener("click", () => {
       const t = T[locale].calculator;
@@ -877,28 +994,101 @@
       const competitorTotal = hasCompetitor ? Math.round(c * w) : 0;
       const diff = italaTotal - competitorTotal;
 
+      const payoutAmountClass = !hasCompetitor ? "calc-payout-num is-green" : "calc-payout-num";
+
       let comparisonHtml = "";
       if (hasCompetitor) {
         const msg = diff > 0 ? t.italaBetter : diff < 0 ? t.competitorBetter : t.equal;
-        const cls = diff > 0 ? "text-emerald-700 dark:text-emerald-300" : diff < 0 ? "text-amber-700 dark:text-amber-300" : "muted";
+        const pct = diff > 0
+          ? (diff / competitorTotal) * 100
+          : diff < 0
+            ? -(Math.abs(diff) / italaTotal) * 100
+            : 0;
+        const subMsg = diff > 0
+          ? (t.lossWarning || "")
+          : diff < 0
+            ? (t.competitorBetterNote || "")
+            : (t.equalNote || "");
+        const subClass = diff < 0 ? "calc-adv-sub is-red" : "calc-adv-sub";
+
         comparisonHtml = `
-          <div class="flex justify-between gap-2 text-xs sm:text-sm"><span class="muted">${t.competitorTotal}</span><strong class="text-left">${fmt(competitorTotal)} ${t.currency}</strong></div>
-          <div class="rounded-lg bg-[var(--bg)] p-3 text-center">
-            <p class="text-xs sm:text-sm font-bold ${cls}">${msg}</p>
-            ${diff !== 0 ? `<p class="mt-1 text-xs muted">${t.difference}: ${fmt(Math.abs(diff))} ${t.currency}</p>` : ""}
+          <div class="calc-row">
+            <span>${t.competitorTotal}</span>
+            <strong>${fmt(competitorTotal)} ${t.currency}</strong>
+          </div>
+          <div class="calc-adv-box${diff < 0 ? " is-white" : ""}">
+            <div class="calc-adv-title">${msg}</div>
+            <div class="calc-pills">
+              <span class="calc-pill">${formatSignedNumber(diff)}</span>
+              ${diff !== 0 ? `<span class="calc-pill">${formatSignedPercent(pct)}</span>` : ""}
+            </div>
+            ${subMsg ? `<div class="${subClass}">${subMsg}</div>` : ""}
           </div>`;
       }
 
+      const trustHtml = `
+        <div class="calc-trust-wrap">
+          <div class="calc-trust-top">
+            <div class="calc-trust-item">
+              <span class="calc-trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                  <path d="M12 3v18" />
+                  <path d="M5 7h14" />
+                  <path d="M5 7l-2 6a3 3 0 0 0 6 0l-2-6z" />
+                  <path d="M19 7l-2 6a3 3 0 0 0 6 0l-2-6z" />
+                  <path d="M9 21h6" />
+                </svg>
+              </span>
+              <span>${t.trustWeighing || "وزن‌کشی در حضور شما"}</span>
+            </div>
+            <div class="calc-trust-item">
+              <span class="calc-trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M8.5 12.5l2.5 2.5 4.5-5" />
+                </svg>
+              </span>
+              <span>${t.trustKarat || "بررسی عیار در حضور شما"}</span>
+            </div>
+          </div>
+          <div class="calc-trust-bottom">
+            <span class="calc-trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="19" height="19">
+                <path d="M11 17l2 2a1 1 0 0 0 1.4 0l4.6-4.6a1 1 0 0 0 0-1.4l-2-2" />
+                <path d="M8 14l-3.6-3.6a1 1 0 0 1 0-1.4l3.2-3.2a1 1 0 0 1 1.4 0L12 8.8" />
+                <path d="M14.5 6.3l2.1-2.1a1 1 0 0 1 1.4 0l3.2 3.2a1 1 0 0 1 0 1.4L18 12" />
+                <path d="M9.5 15.5l2.5 2.5" />
+              </svg>
+            </span>
+            <span>${t.trustAgreement || "تعیین مبلغ نهایی با توافق طرفین"}</span>
+          </div>
+        </div>`;
+
+      const ctaHtml = `
+        <a href="tel:09015043008" class="calc-consult-cta">
+          <span class="calc-consult-main">${t.consultCtaHtml || "جهت <strong>مشاوره</strong> و استعلام تماس بگیرید"}</span>
+          <span class="calc-consult-sub">${t.consultCtaSub || "بدون نیاز به فروش قطعی؛ فقط مشاوره و بررسی سریع"}</span>
+        </a>`;
+
       box.classList.remove("hidden");
       box.innerHTML = `
-        <div class="flex justify-between gap-2 text-xs sm:text-sm"><span class="muted">${t.italaPrice}</span><strong class="text-left">${fmt(italaPerGram)} ${t.currency}</strong></div>
-        <div class="rounded-xl border border-gold-400/50 bg-gold-50/60 dark:bg-zinc-900 p-3">
-          <p class="text-xs muted mb-0.5">${t.italaTotal}</p>
-          <p class="text-lg sm:text-xl font-bold text-gold-700 dark:text-gold-300">${fmt(italaTotal)} ${t.currency}</p>
+        <div class="calc-result-wrap">
+          <div class="calc-row">
+            <span>${t.italaPrice}</span>
+            <strong>${fmt(italaPerGram)} ${t.currency}</strong>
+          </div>
+          <div class="calc-payout-box">
+            <div class="calc-payout-label">${t.italaTotal}</div>
+            <div class="calc-payout-amount-line" dir="ltr">
+              <span class="calc-payout-unit">${t.currency}</span>
+              <span class="${payoutAmountClass}">${fmt(italaTotal)}</span>
+            </div>
+            <div class="calc-payout-sub">${t.payoutSubnote || t.estimate}</div>
+          </div>
+          ${comparisonHtml}
+          ${trustHtml}
+          ${ctaHtml}
         </div>
-        ${comparisonHtml}
-        <p class="muted text-[11px] leading-5">${t.estimate}</p>
-        <a href="tel:09015043008" class="gold-button block text-center rounded-lg py-2 text-xs sm:text-sm font-bold">${t.arrangeCall}</a>
       `;
     });
 
