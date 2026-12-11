@@ -578,15 +578,6 @@
     };
 
     const API_BASE = "https://gold18kapi.sajadrahdar.workers.dev";
-    const FALLBACK_HISTORY = [
-      { "date": "2026-10-01", "timestamp": 1759276800000, "price": 36200000 },
-      { "date": "2026-10-08", "timestamp": 1759881600000, "price": 36850000 },
-      { "date": "2026-10-15", "timestamp": 1760486400000, "price": 37100000 },
-      { "date": "2026-10-22", "timestamp": 1761091200000, "price": 37550000 },
-      { "date": "2026-10-29", "timestamp": 1761696000000, "price": 37900000 },
-      { "date": "2026-11-05", "timestamp": 1762300800000, "price": 38200000 },
-      { "date": "2026-11-07", "timestamp": 1762473600000, "price": 38500000 }
-    ];
     const ACTIVE_CAT_CLASSES = ["bg-gold-500", "text-[#211b0d]", "border-gold-500", "shadow-sm", "ring-2", "ring-gold-500/35", "font-bold"];
     const INACTIVE_CAT_CLASSES = ["bg-[var(--bg)]", "text-[var(--fg)]", "border-[var(--border)]", "opacity-80", "hover:opacity-100", "hover:border-gold-400", "font-semibold"];
 
@@ -1224,15 +1215,13 @@
           history = validRecords;
           historyPriceBasis = "reference18k";
         } else {
-          const fallbackValid = FALLBACK_HISTORY.map(normalizeHistoryRecord).filter(Boolean);
-          history = fallbackValid;
-          historyPriceBasis = fallbackValid.length ? "reference18k" : null;
+          history = [];
+          historyPriceBasis = null;
         }
       } catch (error) {
-        console.warn("History D1 unavailable; using fallback history.", error);
-        const fallbackValid = FALLBACK_HISTORY.map(normalizeHistoryRecord).filter(Boolean);
-        history = fallbackValid;
-        historyPriceBasis = fallbackValid.length ? "reference18k" : null;
+        console.warn("History D1 unavailable.", error);
+        history = [];
+        historyPriceBasis = null;
       } finally {
         historyRequestInFlight = false;
         if (chart) { chart.remove(); chart = null; series = null; }
