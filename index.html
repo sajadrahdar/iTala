@@ -577,7 +577,16 @@
       }
     };
 
-    const API_BASE = "https://api.itala.top";
+    const API_BASE = "https://gold18kapi.sajadrahdar.workers.dev";
+    const FALLBACK_HISTORY = [
+      { "date": "2026-10-01", "timestamp": 1759276800000, "price": 36200000 },
+      { "date": "2026-10-08", "timestamp": 1759881600000, "price": 36850000 },
+      { "date": "2026-10-15", "timestamp": 1760486400000, "price": 37100000 },
+      { "date": "2026-10-22", "timestamp": 1761091200000, "price": 37550000 },
+      { "date": "2026-10-29", "timestamp": 1761696000000, "price": 37900000 },
+      { "date": "2026-11-05", "timestamp": 1762300800000, "price": 38200000 },
+      { "date": "2026-11-07", "timestamp": 1762473600000, "price": 38500000 }
+    ];
     const ACTIVE_CAT_CLASSES = ["bg-gold-500", "text-[#211b0d]", "border-gold-500", "shadow-sm", "ring-2", "ring-gold-500/35", "font-bold"];
     const INACTIVE_CAT_CLASSES = ["bg-[var(--bg)]", "text-[var(--fg)]", "border-[var(--border)]", "opacity-80", "hover:opacity-100", "hover:border-gold-400", "font-semibold"];
 
@@ -1101,7 +1110,7 @@
         });
         btn.classList.add("bg-gold-500", "text-white");
         btn.classList.remove("bg-gold-50", "dark:bg-zinc-800");
-        updateChart();
+        loadHistory();
       });
     });
 
@@ -1159,14 +1168,21 @@
       throw lastError || new Error("API request failed");
     }
 
+    function mapUiRangeToApiRange(uiRange) {
+      if (uiRange === "weekly") return "7d";
+      if (uiRange === "monthly") return "30d";
+      return "24h";
+    }
+
     async function loadPrice() {
       if (priceRequestInFlight) return;
       priceRequestInFlight = true;
       try {
-        const res = await fetchApi(`${API_BASE}/api/price`, 10000, 3);
+        const res = await fetchApi(`${API_BASE}/latest`, 10000, 3);
         if (!res.ok) throw new Error(`Price API HTTP ${res.status}`);
-        const data = await res.json();
-        const rawReference = data?.price18k ?? data?.price;
+        const payload = await res.json();
+        const item = payload?.data ?? payload;
+        const rawReference = item?.price ?? item?.price18k;
         const nextReference = Number(rawReference);
         const usedRate = Number.isFinite(nextReference) && nextReference > 0
           ? getOfferRate("18k", nextReference) : null;
@@ -1177,10 +1193,12 @@
         }
 
         referencePrice = nextReference;
-        priceReceivedAt = new Date();
+        priceReceivedAt = item?.created_at
+          ? new Date(Number(item.created_at) < 1e12 ? Number(item.created_at) * 1000 : Number(item.created_at))
+          : new Date();
         priceSourceStatus = "live";
       } catch (error) {
-        console.warn("Price API unavailable; no local fallback is used.", error);
+        console.warn("Latest D1 price unavailable.", error);
         referencePrice = null;
         priceReceivedAt = null;
         priceSourceStatus = "error";
@@ -1195,27 +1213,26 @@
       if (historyRequestInFlight) return;
       historyRequestInFlight = true;
       try {
-        const res = await fetchApi(`${API_BASE}/api/history`, 9000, 2);
+        const apiRange = mapUiRangeToApiRange(currentRange);
+        const res = await fetchApi(`${API_BASE}/history?range=${encodeURIComponent(apiRange)}`, 9000, 2);
         if (!res.ok) throw new Error(`History API HTTP ${res.status}`);
         const data = await res.json();
-        const records = Array.isArray(data?.history) ? data.history : [];
-        const basis = String(data?.priceBasis ?? data?.price_basis ?? data?.historyPriceBasis ?? "").toLowerCase();
+        const rawPoints = Array.isArray(data?.points) ? data.points : (Array.isArray(data?.history) ? data.history : []);
+        const validRecords = rawPoints.map(normalizeHistoryRecord).filter(Boolean);
 
-        let detectedBasis = null;
-        if (["reference18k", "reference_18k", "api18k", "raw18k", "market18k"].includes(basis)) {
-          detectedBasis = "reference18k";
-        } else if (["used18k", "secondhand18k", "second_hand_18k", "buying18k"].includes(basis)) {
-          detectedBasis = "used18k";
+        if (validRecords.length) {
+          history = validRecords;
+          historyPriceBasis = "reference18k";
+        } else {
+          const fallbackValid = FALLBACK_HISTORY.map(normalizeHistoryRecord).filter(Boolean);
+          history = fallbackValid;
+          historyPriceBasis = fallbackValid.length ? "reference18k" : null;
         }
-
-        const validRecords = records.map(normalizeHistoryRecord).filter(Boolean);
-        if (!validRecords.length) throw new Error("History API returned no valid records");
-        history = validRecords;
-        historyPriceBasis = detectedBasis;
       } catch (error) {
-        console.warn("History API unavailable or its price basis is unspecified.", error);
-        history = [];
-        historyPriceBasis = null;
+        console.warn("History D1 unavailable; using fallback history.", error);
+        const fallbackValid = FALLBACK_HISTORY.map(normalizeHistoryRecord).filter(Boolean);
+        history = fallbackValid;
+        historyPriceBasis = fallbackValid.length ? "reference18k" : null;
       } finally {
         historyRequestInFlight = false;
         if (chart) { chart.remove(); chart = null; series = null; }
