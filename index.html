@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -53,29 +53,53 @@
   }
   </script>
   <style>
-    :root { --bg: #ffffff; --fg: #24211c; --card: #ffffff; --border: #e8dfd0; --muted: #746d63; --gold: #c49a32; --gold-deep: #8e6b1f; }
-    .dark { --bg: #171613; --fg: #f5f0e6; --card: #211f1a; --border: #39352c; --muted: #b6ad9e; --gold: #dfbd68; --gold-deep: #e5c779; }
+    :root { --bg: #ffffff; --fg: #24211c; --card: #ffffff; --border: #e8dfd0; --muted: #746d63; --gold: #b88a24; --gold-deep: #8e6b1f; --accent-btn: #b98f32; --accent-btn-hover: #9a7422; }
+    .dark { --bg: #171613; --fg: #f5f0e6; --card: #211f1a; --border: #39352c; --muted: #b6ad9e; --gold: #dfbd68; --gold-deep: #e5c779; --accent-btn: #c89d3c; --accent-btn-hover: #dfb553; }
     * { box-sizing: border-box; }
+    html, body, button, input, select, textarea, label, a, span, div, p, h1, h2, h3, h4, h5, h6 {
+      font-family: Vazirmatn, Inter, sans-serif;
+    }
     html { scroll-behavior: smooth; scroll-padding-top: 88px; font-size: 17.5px; }
-    body { background: var(--bg); color: var(--fg); font-family: Vazirmatn, Inter, sans-serif; transition: background .2s, color .2s; }
+    body { background: var(--bg); color: var(--fg); font-family: Vazirmatn, Inter, sans-serif; font-weight: 400; line-height: 1.75; transition: background .2s, color .2s; }
+    h1, h2, h3 { font-weight: 700; line-height: 1.4; }
+    p { line-height: 1.8; }
     .card { background: var(--card); border-color: var(--border); }
     .muted { color: var(--muted); }
-    .gold-button { background: var(--gold); color: #211b0d; box-shadow: 0 6px 18px rgba(151,112,28,.14); }
-    .gold-button:hover { background: var(--gold-deep); color: #fff; }
-    .eyebrow { color: var(--gold-deep); letter-spacing: .02em; }
-    .hero-panel { background: radial-gradient(circle at 85% 10%, rgba(212,175,55,.16), transparent 38%), var(--card); border: 1px solid var(--border); }
+    .gold-button { background: var(--accent-btn); color: #fffdf7; box-shadow: 0 8px 20px rgba(151,112,28,.18); }
+    .gold-button:hover { background: var(--accent-btn-hover); color: #ffffff; }
+    .eyebrow-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 1.05rem;
+      border-radius: 9999px;
+      background: color-mix(in srgb, var(--gold) 12%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--border));
+      color: var(--gold-deep);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .hero-plain {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+    }
     .pill-header {
-      background: color-mix(in srgb, var(--card) 86%, transparent);
-      border: 1px solid var(--border);
-      box-shadow: 0 10px 28px rgba(36, 33, 28, .08);
+      background: color-mix(in srgb, var(--card) 52%, transparent);
+      border: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+      box-shadow: 0 10px 28px rgba(36, 33, 28, .06);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
     .dark .pill-header {
-      box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+      background: color-mix(in srgb, var(--card) 50%, transparent);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .28);
     }
     .pill-action-btn {
       border-radius: 9999px;
       border: 1px solid var(--border);
-      background: color-mix(in srgb, var(--bg) 72%, var(--card));
+      background: color-mix(in srgb, var(--bg) 60%, var(--card));
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -85,27 +109,438 @@
       border-color: var(--gold);
       background: color-mix(in srgb, var(--gold) 14%, var(--card));
     }
-    .pill-drawer {
-      background: var(--card);
-      border: 1px solid var(--border);
-      box-shadow: 0 16px 36px rgba(36, 33, 28, .12);
-    }
-    .dark .pill-drawer {
-      box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
-    }
     .price-card { position: relative; overflow: hidden; }
-    .price-card:before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--gold); opacity: .8; }
+    .price-card:before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--gold); opacity: .85; }
+    .price-card.accent-right:before { inset: 0 0 0 auto; }
+    @media (max-width: 639px) {
+      .price-card {
+        padding: 0.85rem 0.9rem !important;
+        border-radius: 1rem !important;
+      }
+      .price-card .custom-icon-lg {
+        width: 1.95rem !important;
+        height: 1.95rem !important;
+      }
+      .price-card h2 {
+        font-size: 0.92rem !important;
+      }
+      .price-rate-num {
+        font-size: 1.38rem !important;
+      }
+    }
     button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2.5px solid rgba(196,154,50,.55); outline-offset: 2px; }
     .custom-icon { object-fit: contain; border-radius: .45rem; flex-shrink: 0; }
     .custom-icon-lg { width: 2.35rem; height: 2.35rem; }
-    .faq-item { border: 1px solid var(--border); background: var(--card); border-radius: 9999px; overflow: hidden; }
-    .faq-item[open] { border-radius: 1.15rem; }
-    .faq-item summary { cursor: pointer; list-style: none; font-weight: 600; padding: 0.95rem 1.15rem; display: flex; align-items: center; justify-content: space-between; gap: 0.85rem; font-size: 0.88rem; border-radius: 9999px; }
+
+    /* Status indicator at end of "نرخ خرید" line & Trend badge at end of "تومان / گرم" line */
+    .buy-line-row {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      margin-bottom: 0.35rem;
+      min-width: 0;
+    }
+    .price-value-row {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+    .price-amount-group {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.3rem;
+      flex-wrap: nowrap;
+      min-width: 0;
+      margin-inline-start: auto;
+    }
+    .price-rate-num {
+      position: relative;
+      display: inline-block;
+      font-size: 1.62rem;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #111111;
+      background-image: linear-gradient(
+        112deg,
+        #111111 0%,
+        #111111 40%,
+        rgba(232, 180, 48, 0.65) 46.5%,
+        rgba(255, 217, 90, 0.92) 50%,
+        rgba(232, 180, 48, 0.65) 53.5%,
+        #111111 60%,
+        #111111 100%
+      );
+      background-size: 420% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      will-change: background-position;
+      animation: goldSoftGlide 9.5s linear infinite;
+    }
+    .dark .price-rate-num {
+      color: #f5f0e6;
+      background-image: linear-gradient(
+        112deg,
+        #f5f0e6 0%,
+        #f5f0e6 40%,
+        rgba(232, 180, 48, 0.65) 46.5%,
+        rgba(255, 217, 90, 0.92) 50%,
+        rgba(232, 180, 48, 0.65) 53.5%,
+        #f5f0e6 60%,
+        #f5f0e6 100%
+      );
+    }
+    @media (min-width: 640px) {
+      .price-rate-num {
+        font-size: 1.92rem;
+      }
+    }
+    @keyframes goldSoftGlide {
+      0% {
+        background-position: 100% 0;
+      }
+      100% {
+        background-position: 0% 0;
+      }
+    }
+    .trend-badge {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.12rem 0.25rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      direction: ltr;
+      flex-shrink: 0;
+    }
+    .trend-badge.is-up {
+      background: rgba(16, 185, 129, 0.13);
+      color: #047857;
+    }
+    .dark .trend-badge.is-up {
+      background: rgba(52, 211, 153, 0.16);
+      color: #34d399;
+    }
+    .trend-badge.is-down {
+      background: rgba(239, 68, 68, 0.12);
+      color: #b91c1c;
+    }
+    .dark .trend-badge.is-down {
+      background: rgba(248, 113, 113, 0.16);
+      color: #f87171;
+    }
+    .trend-badge.is-flat {
+      background: color-mix(in srgb, var(--muted) 12%, transparent);
+      color: var(--muted);
+    }
+    .buy-line-row > span[data-i18n="price.buyLabel"] {
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.4;
+      margin: 0;
+    }
+    .live-dot {
+      display: inline-block;
+      width: 0.48rem;
+      height: 0.48rem;
+      border-radius: 9999px;
+      flex-shrink: 0;
+      align-self: center;
+      margin-inline-start: auto;
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+    .live-dot.is-online {
+      background: #10b981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+    }
+    .live-dot.is-offline {
+      background: #ef4444;
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.55; }
+    }
+
+    /* FAQ Accordion */
+    .faq-item {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 1.1rem;
+      overflow: hidden;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .faq-item[open] {
+      border-color: color-mix(in srgb, var(--gold) 45%, var(--border));
+      box-shadow: 0 6px 18px rgba(36, 33, 28, .05);
+    }
+    .faq-item summary {
+      cursor: pointer;
+      list-style: none;
+      font-weight: 600;
+      padding: 1rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--fg);
+      user-select: none;
+    }
     .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary:after { content: '+'; color: var(--gold-deep); font-size: 1.2rem; line-height: 1; }
-    .faq-item[open] summary:after { content: '−'; }
-    .faq-answer { color: var(--muted); padding: 0 1.15rem 1rem; line-height: 1.85; font-size: 0.88rem; }
+    .faq-chevron {
+      width: 1.15rem;
+      height: 1.15rem;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: transform .22s ease, color .2s ease;
+    }
+    .faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+      color: var(--gold-deep);
+    }
+    .faq-answer {
+      color: var(--muted);
+      font-weight: 400;
+      border-top: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+      padding: 0.9rem 1.2rem 1.05rem;
+      line-height: 1.85;
+      font-size: 0.86rem;
+    }
+
+    /* Calculator Dual-Tab Switch */
+    .calc-tab-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.35rem;
+      padding: 0.3rem;
+      border-radius: 9999px;
+      background: #e6d6b5;
+      border: 1px solid color-mix(in srgb, var(--gold) 36%, var(--border));
+    }
+    .dark .calc-tab-bar {
+      background: linear-gradient(180deg, #5d4d26 0%, #6e5a2d 55%, #715c2e 100%);
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+    .dark .calc-tab-btn {
+      color: #f5ebd2;
+    }
+    .dark .calc-tab-btn[aria-pressed="true"] {
+      background: #ffffff;
+      color: #24211c;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, .25);
+    }
+    .calc-tab-btn {
+      border-radius: 9999px;
+      padding: 0.65rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: transparent;
+      transition: background .2s, color .2s, box-shadow .2s;
+    }
+    .calc-tab-btn[aria-pressed="true"] {
+      background: var(--card);
+      color: var(--fg);
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(36, 33, 28, .08);
+    }
+    .dark .calc-tab-btn[aria-pressed="true"] {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+    }
+
+    /* Process Stacked Deck -> Row Unfold Reveal */
+    #steps {
+      position: relative;
+    }
+    .process-step-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.15rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 1.1rem 1.3rem;
+      box-shadow: 0 4px 14px rgba(36, 33, 28, .04);
+    }
+    .process-step-card.process-reveal-item {
+      opacity: 0;
+      margin-top: -54px;
+      transform: scale(0.955) translateY(-6px);
+      transition:
+        opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+        margin-top 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.25s,
+        box-shadow 0.25s;
+      will-change: opacity, margin-top, transform;
+    }
+    .process-step-card.process-reveal-item:first-child {
+      margin-top: 0;
+      transform: scale(0.96) translateY(8px);
+    }
+    .process-step-card.process-reveal-item.is-visible {
+      opacity: 1;
+      margin-top: 0;
+      transform: scale(1) translateY(0);
+    }
+    .process-step-card.process-reveal-item.is-visible + .process-step-card.process-reveal-item.is-visible {
+      margin-top: 0.75rem;
+    }
+    #processPaymentNote.process-reveal-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    #processPaymentNote.process-reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .process-step-card:hover {
+      border-color: color-mix(in srgb, var(--gold) 45%, var(--border));
+    }
+    .process-step-card.is-shimmer {
+      border-color: color-mix(in srgb, var(--gold) 52%, var(--border));
+      background:
+        radial-gradient(
+          circle at top left,
+          rgba(255, 214, 110, 0.58) 0%,
+          rgba(251, 191, 36, 0.24) 34%,
+          rgba(255, 247, 224, 0.12) 62%,
+          var(--card) 100%
+        );
+      box-shadow: 0 8px 24px rgba(184, 138, 36, 0.14);
+    }
+    .dark .process-step-card.is-shimmer {
+      border-color: color-mix(in srgb, var(--gold) 50%, var(--border));
+      background:
+        radial-gradient(
+          circle at top left,
+          rgba(245, 196, 81, 0.28) 0%,
+          rgba(217, 155, 38, 0.14) 36%,
+          rgba(33, 31, 26, 0.0) 68%,
+          var(--card) 100%
+        );
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .step-gold-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.45rem;
+      height: 1.45rem;
+      border-radius: 9999px;
+      background: var(--gold);
+      color: #fffdf7;
+      font-size: 0.72rem;
+      font-weight: 800;
+      line-height: 1;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(184, 138, 36, 0.25);
+    }
+
+    /* Mobile Call Capsule */
+    .call-capsule-btn {
+      display: inline-flex;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-radius: 9999px;
+      padding: 0.85rem 1.35rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: #e6d6b5;
+      color: #24211c;
+      border: 1px solid color-mix(in srgb, var(--gold) 38%, var(--border));
+      box-shadow: 0 6px 18px rgba(151, 112, 28, 0.16);
+      transition: background .2s, transform .15s;
+    }
+    .call-capsule-btn:hover {
+      background: #dcc89f;
+    }
+    .dark .call-capsule-btn {
+      background: linear-gradient(180deg, #5d4d26 0%, #6e5a2d 55%, #715c2e 100%);
+      color: #fdf8ef;
+      border-color: rgba(212, 175, 55, 0.45);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+    .dark .call-capsule-btn:hover {
+      filter: brightness(1.08);
+    }
+    .phone-icon-adaptive {
+      color: #111111;
+      transition: color .2s;
+    }
+    .dark .phone-icon-adaptive {
+      color: #fdf8ef;
+    }
+
     .chart-empty { min-height: 280px; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    .chart-extrema-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem 1.35rem;
+      margin-top: 0.9rem;
+      padding-top: 0.5rem;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      max-width: 100%;
+    }
+    .chart-extrema-item {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      align-items: baseline;
+      gap: 0.3rem;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .chart-extrema-divider {
+      color: var(--border);
+      font-weight: 400;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .chart-extrema-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .chart-extrema-val {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--fg);
+      white-space: nowrap;
+    }
+    @media (max-width: 640px) {
+      .chart-extrema-bar {
+        gap: 0.35rem;
+        margin-top: 1.55rem;
+        padding-top: 0.5rem;
+      }
+      .chart-extrema-label {
+        font-size: 0.68rem;
+      }
+      .chart-extrema-val {
+        font-size: 0.72rem;
+      }
+    }
+
     @media (max-width: 640px) {
       html { font-size: 16px; }
       body { padding-bottom: 76px; }
@@ -113,7 +548,7 @@
       #chartContainer { height: 265px !important; }
     }
     @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
-  
+
     .calc-result-wrap { display: flex; flex-direction: column; gap: 0.75rem; }
     .calc-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.86rem; color: var(--muted); }
     .calc-row strong { color: var(--fg); font-weight: 700; }
@@ -142,27 +577,26 @@
     .calc-adv-sub.is-red { color: #dc2626; font-weight: 500; }
     .dark .calc-adv-sub.is-red { color: #f87171; }
     .calc-trust-wrap { margin: 0.35rem 0 0.15rem; }
-    .calc-trust-top { display: grid; grid-template-columns: max-content max-content; justify-content: center; gap: 0.35rem; align-items: center; }
+    .calc-trust-top { display: grid; grid-template-columns: max-content max-content; justify-content: center; gap: 0.35rem 0.85rem; align-items: center; }
     .calc-trust-item { display: flex; align-items: center; justify-content: flex-start; gap: 0.4rem; font-size: 0.78rem; font-weight: 600; color: var(--fg); line-height: 1.45; }
     .calc-trust-bottom { display: flex; align-items: center; justify-content: center; gap: 0.45rem; margin-top: 0.65rem; font-size: 0.82rem; font-weight: 700; color: var(--fg); text-align: center; line-height: 1.45; }
     .calc-trust-icon { width: 1.15rem; height: 1.15rem; min-width: 1.15rem; color: #059669; display: inline-flex; align-items: center; justify-content: center; }
     .dark .calc-trust-icon { color: #34d399; }
-    .calc-consult-cta { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; width: 100%; padding: 0.68rem 1rem; border-radius: 0.95rem; background: color-mix(in srgb, var(--gold) 16%, var(--card)); border: 1px solid color-mix(in srgb, var(--gold) 42%, var(--border)); color: var(--gold-deep); text-align: center; transition: background .2s, border-color .2s; }
-    .calc-consult-cta:hover { background: color-mix(in srgb, var(--gold) 24%, var(--card)); }
-    .calc-consult-main { font-size: 0.92rem; font-weight: 700; line-height: 1.4; }
-    .calc-consult-sub { font-size: 0.7rem; font-weight: 600; opacity: 0.88; line-height: 1.4; }
-
+    .calc-consult-cta { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; width: 100%; padding: 0.72rem 1rem; border-radius: 1rem; background: #2f3136; border: 1px solid #43464d; color: #f4f5f7; text-align: center; transition: background .2s, border-color .2s; }
+    .calc-consult-cta:hover { background: #383b41; }
+    .calc-consult-main { font-size: 0.92rem; font-weight: 600; line-height: 1.45; }
+    .calc-consult-sub { font-size: 0.72rem; font-weight: 400; color: #d0d3d9; line-height: 1.45; }
   </style>
 </head>
 <body class="min-h-screen antialiased">
   <!-- Header -->
   <header class="sticky top-3 z-50 px-3 sm:px-6">
     <div class="mx-auto max-w-5xl">
-      <div class="pill-header flex h-14 sm:h-16 items-center justify-between rounded-full px-3 sm:px-4 backdrop-blur-xl">
+      <div class="pill-header flex h-14 sm:h-16 items-center justify-between rounded-full px-3 sm:px-4">
         <a href="#price" class="text-right text-lg sm:text-2xl font-extrabold tracking-tight text-[var(--fg)] hover:text-gold-600 dark:hover:text-gold-400 transition" id="brand" aria-label="آی‌طلا؛ صفحه اصلی">آی‌طلا</a>
         <div class="flex items-center justify-end gap-1.5 sm:gap-2">
-          <button id="langBtn" type="button" class="pill-action-btn h-[34px] min-w-[68px] px-3 py-1.5 text-xs font-semibold text-[var(--fg)]">English</button>
           <button id="themeBtn" type="button" class="pill-action-btn h-[34px] min-w-[68px] px-3 py-1.5 text-xs text-[var(--fg)]" aria-label="تغییر پوسته روشن و تیره">🌙</button>
+          <button id="langBtn" type="button" class="pill-action-btn h-[34px] min-w-[68px] px-3 py-1.5 text-xs font-semibold text-[var(--fg)]">English</button>
         </div>
       </div>
     </div>
@@ -170,41 +604,62 @@
 
   <main>
     <!-- Hero / Price -->
-    <section id="price" class="py-12 sm:py-16">
+    <section id="price" class="pt-6 pb-12 sm:pt-8 sm:pb-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="hero-panel rounded-3xl px-6 py-9 sm:px-12 sm:py-14 text-center mb-8">
-          <p class="eyebrow text-xs sm:text-sm font-semibold mb-2" data-i18n="hero.eyebrow">خرید طلای دست‌دوم و آب‌شده</p>
-          <h1 class="hero-title text-3xl sm:text-4xl font-bold tracking-tight mb-3.5 max-w-3xl mx-auto" data-i18n="hero.title">خرید طلای دست دوم در زاهدان با نرخ شفاف روز</h1>
-          <p class="muted max-w-2xl mx-auto text-sm sm:text-base leading-7" data-i18n="tagline">قیمت خرید را بررسی کنید، ارزش طلای خود را بسنجید و پیش از مراجعه با اطمینان تصمیم بگیرید.</p>
-          <div class="mt-4 flex flex-col sm:flex-row justify-center gap-2.5">
-            <a href="#calculator" class="gold-button rounded-2xl px-7 py-3.5 text-sm sm:text-base font-bold transition" data-i18n="hero.primary">محاسبه ارزش طلای من</a>
+        <div class="hero-plain px-2 pt-1 pb-6 sm:px-8 sm:pt-2 sm:pb-9 text-center mb-7">
+          <div class="mb-6 sm:mb-7 flex justify-center">
+            <span class="eyebrow-badge">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" class="shrink-0">
+                <path d="M12 1.8l2.2 1.9 2.9-.3.7 2.8 2.5 1.6-1 2.7 1 2.7-2.5 1.6-.7 2.8-2.9-.3-2.2 1.9-2.2-1.9-2.9.3-.7-2.8-2.5-1.6 1-2.7-1-2.7 2.5-1.6.7-2.8 2.9.3L12 1.8z" fill="#c29a38" />
+                <path d="M8.5 12.2l2.3 2.3 4.8-5" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span data-i18n="hero.badge">امن، شفاف و همیشه در دسترس</span>
+            </span>
+          </div>
+          <h1 class="hero-title text-3xl sm:text-4xl font-extrabold tracking-tight mb-3.5 max-w-3xl mx-auto" data-i18n-html="hero.titleHtml"><span class="text-gold-600 dark:text-gold-400">آی‌طلا</span>؛ خرید طلای شما در زاهدان</h1>
+          <p class="muted max-w-2xl mx-auto text-sm sm:text-base font-normal leading-7" data-i18n="tagline">قیمت خرید را بررسی کنید، ارزش طلای خود را بسنجید و پیش از مراجعه با اطمینان تصمیم بگیرید.</p>
+          <div class="mt-5 flex flex-col sm:flex-row justify-center gap-2.5">
+            <a href="#calculator" class="gold-button rounded-full px-8 py-3.5 text-sm sm:text-base font-bold transition" data-i18n="hero.primary">محاسبه ارزش طلای من</a>
           </div>
         </div>
+
         <div class="grid gap-5 sm:grid-cols-2 max-w-3xl mx-auto">
-          <div class="price-card rounded-2xl border card p-6 sm:p-7 shadow-sm hover:shadow-md transition">
-            <div class="flex items-center gap-2.5 mb-2.5">
-              <img src="./icon/%D8%B7%D9%84%D8%A7%DB%8C%20%DB%B1%DB%B8%20%D8%B9%DB%8C%D8%A7%D8%B1.png" alt="طلای ۱۸ عیار" class="custom-icon custom-icon-lg" />
-              <h2 class="font-semibold text-base sm:text-lg" data-i18n="price.itala18k">نرخ خرید طلای دست دوم ۱۸ عیار</h2>
+          <div class="price-card accent-right rounded-2xl border card px-4 py-5 sm:px-6 sm:py-6 shadow-sm hover:shadow-md transition">
+            <div class="flex items-center justify-between gap-2.5 mb-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img src="./icon/%D8%B7%D9%84%D8%A7%DB%8C%20%DB%B1%DB%B8%20%D8%B9%DB%8C%D8%A7%D8%B1.png" alt="طلای ۱۸ عیار" class="custom-icon custom-icon-lg" />
+                <h2 class="font-bold text-base sm:text-lg" data-i18n="price.itala18k">نرخ خرید طلای دست دوم ۱۸ عیار</h2>
+              </div>
+              <span id="statusDot18k" class="live-dot is-offline" title="وضعیت نرخ" aria-label="وضعیت نرخ"></span>
             </div>
-            <div class="flex items-baseline gap-1">
-              <span id="price18k" class="text-3xl sm:text-4xl font-bold text-gold-600 dark:text-gold-400">—</span>
-              <span class="muted text-xs sm:text-sm" data-i18n="price.unit">تومان / گرم</span>
+            <div class="price-value-row">
+              <span id="trend18k" class="trend-badge is-flat" aria-label="تغییر نرخ ۱۸ عیار">%۰/۰۰</span>
+              <div class="price-amount-group">
+                <span id="price18k" class="price-rate-num">—</span>
+                <span class="muted font-normal" style="font-size: 0.6875rem;" data-i18n="price.unit">تومان / گرم</span>
+              </div>
             </div>
           </div>
-          <div class="price-card rounded-2xl border card p-6 sm:p-7 shadow-sm hover:shadow-md transition">
-            <div class="flex items-center gap-2.5 mb-2.5">
-              <img src="./icon/%D8%A7%D8%A8%D8%B4%D8%AF%D9%87.webp" alt="طلای آب‌شده" class="custom-icon custom-icon-lg" />
-              <h2 class="font-semibold text-base sm:text-lg" data-i18n="price.italaMelted">نرخ خرید طلای آب‌شده و شمش</h2>
+
+          <div class="price-card rounded-2xl border card px-4 py-5 sm:px-6 sm:py-6 shadow-sm hover:shadow-md transition">
+            <div class="flex items-center justify-between gap-2.5 mb-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img src="./icon/%D8%A7%D8%A8%D8%B4%D8%AF%D9%87.webp" alt="طلای آب‌شده" class="custom-icon custom-icon-lg" />
+                <h2 class="font-bold text-base sm:text-lg" data-i18n="price.italaMelted">نرخ خرید طلای آب‌شده و شمش</h2>
+              </div>
+              <span id="statusDotMelted" class="live-dot is-offline" title="وضعیت نرخ" aria-label="وضعیت نرخ"></span>
             </div>
-            <div class="flex items-baseline gap-1">
-              <span id="priceMelted" class="text-3xl sm:text-4xl font-bold text-gold-600 dark:text-gold-400">—</span>
-              <span class="muted text-xs sm:text-sm" data-i18n="price.unit">تومان / گرم</span>
+            <div class="price-value-row">
+              <span id="trendMelted" class="trend-badge is-flat" aria-label="تغییر نرخ آب‌شده">%۰/۰۰</span>
+              <div class="price-amount-group">
+                <span id="priceMelted" class="price-rate-num">—</span>
+                <span class="muted font-normal" style="font-size: 0.6875rem;" data-i18n="price.unit">تومان / گرم</span>
+              </div>
             </div>
           </div>
         </div>
         <div class="mt-3.5 flex flex-col items-center gap-1 text-center">
           <p id="priceUpdated" class="text-xs muted" aria-live="polite" data-i18n="price.loading">در حال دریافت آخرین نرخ...</p>
-          <p class="text-xs muted max-w-xl mx-auto leading-6" data-i18n-html="price.note">نرخ نمایش‌داده‌شده، پیشنهاد خرید یک گرم طلاست</p>
         </div>
       </div>
     </section>
@@ -216,33 +671,34 @@
           <img src="./icon/%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D9%87%20%DA%AF%D8%B1%20%D9%87%D9%88%D8%B4%D9%85%D9%86%D8%AF.webp" alt="محاسبه‌گر هوشمند ارزش و مقایسه قیمت" class="custom-icon custom-icon-lg" />
           <div class="text-center">
             <h2 class="text-2xl sm:text-3xl font-bold" data-i18n="calculator.title">قبل از فروش، ببینید چقدر دریافت می‌کنید</h2>
-            <p class="muted text-xs sm:text-sm mt-1.5 leading-6" data-i18n="calculator.subtitle">وزن طلا را وارد کنید تا پیشنهاد اولیه آی‌طلا را محاسبه کنید؛ در صورت تمایل، با پیشنهاد خریدار دیگر هم مقایسه کنید.</p>
+            <p class="muted text-xs sm:text-sm font-normal mt-1.5 leading-6" data-i18n="calculator.subtitle">وزن طلا را وارد کنید تا پیشنهاد اولیه آی‌طلا را محاسبه کنید؛ در صورت تمایل، با پیشنهاد خریدار دیگر هم مقایسه کنید.</p>
           </div>
         </div>
         <div class="rounded-3xl border card p-6 sm:p-8 shadow-sm space-y-5">
           <div>
-            <label class="block text-xs sm:text-sm font-medium mb-2" data-i18n="calculator.category">نوع طلا</label>
-            <div class="flex gap-2">
-              <button type="button" data-cat="18k" aria-pressed="true" class="cat-btn flex-1 rounded-xl py-3 text-sm transition">طلای ۱۸ عیار</button>
-              <button type="button" data-cat="melted" aria-pressed="false" class="cat-btn flex-1 rounded-xl py-3 text-sm transition">طلای آب‌شده</button>
+            <div class="calc-tab-bar" role="group" aria-label="نوع طلا">
+              <button type="button" data-cat="18k" aria-pressed="true" class="cat-btn calc-tab-btn">طلای ۱۸ عیار</button>
+              <button type="button" data-cat="melted" aria-pressed="false" class="cat-btn calc-tab-btn">طلای آب‌شده</button>
             </div>
           </div>
-          <div>
-            <label for="weightInput" class="block text-xs sm:text-sm font-bold mb-2" data-i18n="calculator.weight">وزن تقریبی طلای خود را وارد کنید</label>
-            <div class="flex items-center justify-end gap-4 w-full rounded-2xl border border-[var(--border)] bg-[var(--bg)] px-5 py-3.5 focus-within:border-gold-500 focus-within:ring-2 focus-within:ring-gold-500/25 transition">
-              <input id="weightInput" type="text" inputmode="decimal" autocomplete="off" dir="ltr" placeholder="" aria-describedby="weightHelp" class="w-28 sm:w-36 bg-transparent text-left text-base sm:text-lg font-bold text-[var(--fg)] focus:outline-none" />
-              <span id="weightUnitTag" class="text-sm font-semibold muted select-none shrink-0">گرم</span>
+          <div class="calc-light-fields">
+            <div>
+              <label for="weightInput" class="block text-xs sm:text-sm font-bold mb-2" data-i18n="calculator.weight">وزن تقریبی طلای خود را وارد کنید</label>
+              <div class="calc-input-box flex items-center justify-between gap-2 w-full rounded-2xl border border-[#e8dfd0] bg-[#ffffff] px-4 py-3.5 focus-within:border-gold-500 focus-within:ring-2 focus-within:ring-gold-500/25 transition">
+                <input id="weightInput" type="text" inputmode="decimal" autocomplete="off" dir="ltr" placeholder="" aria-describedby="weightHelp" class="flex-1 min-w-0 bg-transparent text-left text-base sm:text-lg font-bold text-[#24211c] focus:outline-none" />
+                <span id="weightUnitTag" class="w-16 sm:w-[4.5rem] text-center text-sm font-semibold text-[#746d63] select-none shrink-0 pr-2 border-s border-[#e8dfd0]">گرم</span>
+              </div>
+              <p id="weightHelp" class="text-[#746d63] text-xs font-normal mt-1.5" data-i18n="calculator.weightHelp">می‌توانید از اعداد فارسی یا انگلیسی استفاده کنید.</p>
             </div>
-            <p id="weightHelp" class="muted text-xs mt-1.5" data-i18n="calculator.weightHelp">می‌توانید از اعداد فارسی یا انگلیسی استفاده کنید.</p>
-          </div>
-          <div>
-            <label for="competitorInput" class="block text-xs sm:text-sm font-bold mb-2" data-i18n="calculator.competitor">قیمت پیشنهادی خریدار دیگر (اختیاری؛ هر گرم به تومان)</label>
-            <div class="flex items-center justify-end gap-4 w-full rounded-2xl border border-[var(--border)] bg-[var(--bg)] px-5 py-3.5 focus-within:border-gold-500 focus-within:ring-2 focus-within:ring-gold-500/25 transition">
-              <input id="competitorInput" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" dir="ltr" placeholder="" class="w-36 sm:w-44 bg-transparent text-left text-base sm:text-lg font-bold text-[var(--fg)] focus:outline-none" />
-              <span id="competitorUnitTag" class="text-sm font-semibold muted select-none shrink-0">تومان</span>
+            <div class="mt-5">
+              <label for="competitorInput" class="block text-xs sm:text-sm font-bold mb-2" data-i18n="calculator.competitor">قیمت پیشنهادی خریدار دیگر (اختیاری؛ هر گرم به تومان)</label>
+              <div class="calc-input-box flex items-center justify-between gap-2 w-full rounded-2xl border border-[#e8dfd0] bg-[#ffffff] px-4 py-3.5 focus-within:border-gold-500 focus-within:ring-2 focus-within:ring-gold-500/25 transition">
+                <input id="competitorInput" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" dir="ltr" placeholder="" class="flex-1 min-w-0 bg-transparent text-left text-base sm:text-lg font-bold text-[#24211c] focus:outline-none" />
+                <span id="competitorUnitTag" class="w-16 sm:w-[4.5rem] text-center text-sm font-semibold text-[#746d63] select-none shrink-0 pr-2 border-s border-[#e8dfd0]">تومان</span>
+              </div>
             </div>
           </div>
-          <button id="calcBtn" type="button" class="gold-button w-full rounded-2xl py-3.5 text-base font-bold transition" data-i18n="calculator.calculate">محاسبه ارزش طلای من</button>
+          <button id="calcBtn" type="button" class="gold-button w-full rounded-full py-3.5 text-base font-bold transition" data-i18n="calculator.calculate">محاسبه ارزش طلای من</button>
           <p id="calcError" class="hidden text-xs text-red-600 dark:text-red-400" role="alert"></p>
           <div id="resultBox" class="hidden mt-4 space-y-3 border-t border-[var(--border)] pt-4" aria-live="polite"></div>
         </div>
@@ -256,7 +712,7 @@
           <img src="./icon/%D8%B1%D9%88%D9%86%D8%AF%20%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1%D8%A7%D8%AA%20%D9%82%DB%8C%D9%85%D8%AA%20%D8%B7%D9%84%D8%A7.jpeg" alt="روند تغییرات قیمت طلا" class="custom-icon custom-icon-lg" />
           <h2 class="text-2xl sm:text-3xl font-bold text-center" data-i18n="charts.title">روند تغییرات قیمت طلا</h2>
         </div>
-        <p class="muted text-xs sm:text-sm text-center mb-4" data-i18n="charts.subtitle">روند قیمت‌های ثبت‌شده در تاریخچه سامانه</p>
+        <p class="muted text-xs sm:text-sm font-normal text-center mb-4" data-i18n="charts.subtitle">روند قیمت‌های ثبت‌شده در تاریخچه سامانه</p>
         <div class="flex justify-center gap-1.5 mb-4">
           <button type="button" data-range="daily" class="range-btn rounded-full px-3 py-1 text-xs font-medium bg-gold-500 text-white">روزانه</button>
           <button type="button" data-range="weekly" class="range-btn rounded-full px-3 py-1 text-xs font-medium bg-gold-50 dark:bg-zinc-800">هفتگی</button>
@@ -264,22 +720,33 @@
         </div>
         <div class="rounded-2xl border card p-4 sm:p-6 shadow-sm">
           <div id="chartContainer" class="w-full h-72 sm:h-80" role="img" aria-label="نمودار تغییرات قیمت طلا"><div class="chart-empty" data-i18n="charts.loading">در حال دریافت اطلاعات نمودار...</div></div>
+          <div id="chartExtrema" class="chart-extrema-bar" aria-live="polite">
+            <div class="chart-extrema-item">
+              <span id="chartMinVal" class="chart-extrema-val">—</span>
+              <span id="chartMinLabel" class="chart-extrema-label">کمترین</span>
+            </div>
+            <span class="chart-extrema-divider" aria-hidden="true">|</span>
+            <div class="chart-extrema-item">
+              <span id="chartMaxVal" class="chart-extrema-val">—</span>
+              <span id="chartMaxLabel" class="chart-extrema-label">بیشترین</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Process -->
     <section id="process" class="py-12 sm:py-16 bg-[var(--card)]/50">
-      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
         <div class="text-center mb-6">
           <div class="flex items-center justify-center gap-2.5 mb-1">
             <img src="./icon/%D9%81%D8%B1%D8%A7%DB%8C%D9%86%D8%AF%20%D9%85%D8%B9%D8%A7%D9%85%D9%84%D9%87.webp" alt="فرآیند معامله" class="custom-icon custom-icon-lg" />
             <h2 class="text-2xl sm:text-3xl font-bold" data-i18n="process.title">فروش طلای شما چگونه انجام می‌شود؟</h2>
           </div>
-          <p class="text-xs muted" data-i18n="process.subtitle">از استعلام اولیه تا بررسی طلا، توافق و دریافت وجه</p>
+          <p class="text-xs font-normal muted" data-i18n="process.subtitle">از استعلام اولیه تا بررسی طلا، توافق و دریافت وجه</p>
         </div>
-        <div id="steps" class="space-y-4"></div>
-        <div class="mt-6 rounded-xl border border-rose-400/75 dark:border-rose-400/50 bg-amber-50 dark:bg-amber-950/30 p-3.5 text-center text-xs sm:text-sm text-amber-800 dark:text-amber-200 leading-6" data-i18n="process.paymentNote">
+        <div id="steps" class="space-y-3"></div>
+        <div id="processPaymentNote" class="process-reveal-item mt-6 rounded-3xl sm:rounded-full border-2 border-rose-500/85 dark:border-rose-400/75 bg-transparent dark:bg-transparent px-5 py-3.5 sm:px-7 text-center text-xs sm:text-sm font-normal text-[var(--fg)] leading-6" data-i18n="process.paymentNote">
           توجه: معاملات بالای ۲ میلیارد تومان، به دلیل سقف و ضوابط انتقال بانکی، در روز کاری (بانکی) بعد از معامله بین ساعت ۱۲:۵۰ تا ۱۳:۳۰ تسویه می‌شوند.
         </div>
       </div>
@@ -297,7 +764,7 @@
           <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-start gap-2 text-sm sm:text-base">
               <span>📞</span>
-              <span class="muted" data-i18n="contact.phone">تلفن</span>
+              <span class="muted font-normal" data-i18n="contact.phone">تلفن</span>
               <a href="tel:09015043008" dir="ltr" class="font-bold text-gold-600 dark:text-gold-400">09015043008</a>
             </div>
             <a href="tel:09015043008" class="gold-button block w-full text-center rounded-xl py-2.5 sm:py-3 text-xs sm:text-sm font-bold transition" data-i18n="contact.callNow">تماس</a>
@@ -306,15 +773,15 @@
           <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5">
             <div class="flex items-center justify-start gap-1.5 text-xs sm:text-sm muted mb-1.5">
               <span>📍</span>
-              <span class="font-medium" data-i18n="contact.location">محل معامله</span>
+              <span class="font-semibold" data-i18n="contact.location">محل معامله</span>
             </div>
-            <p class="text-xs sm:text-sm font-medium leading-6 text-start break-words" data-i18n-html="contact.address">زاهدان، طلافروشی رضوان، کوچه حافظ، <strong>پاساژ برلیان</strong>، واحد <strong>۱۹</strong></p>
+            <p class="text-xs sm:text-sm font-normal leading-6 text-start break-words" data-i18n-html="contact.address">زاهدان، طلافروشی رضوان، کوچه حافظ، <strong>پاساژ برلیان</strong>، واحد <strong>۱۹</strong></p>
           </div>
 
           <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5">
             <div class="flex items-center justify-start gap-1.5 text-xs sm:text-sm muted mb-1.5">
               <span>🕐</span>
-              <span class="font-medium" data-i18n="contact.hours">ساعات کاری</span>
+              <span class="font-semibold" data-i18n="contact.hours">ساعات کاری</span>
             </div>
             <p class="text-sm sm:text-base font-medium leading-7 text-start" data-i18n="contact.hoursValue">۱۱ الی ۱۳:۳۰ و ۱۴ الی ۲۰:۳۰</p>
             <p class="text-sm sm:text-base font-normal leading-7 text-start text-rose-700/85 dark:text-rose-300/85 mt-0.5" data-i18n="contact.hoursNote">به جز ایام تعطیل رسمی</p>
@@ -325,18 +792,54 @@
 
     <!-- FAQ -->
     <section id="faq" class="py-12 sm:py-16 bg-[var(--card)]/50">
-      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
         <div class="text-center mb-5">
           <h2 class="text-2xl sm:text-3xl font-bold" data-i18n="faq.title">سؤالات متداول</h2>
-          <p class="muted text-xs mt-1" data-i18n="faq.subtitle">پاسخ پرسش‌هایی که ممکن است پیش از فروش طلا داشته باشید.</p>
+          <p class="muted text-xs font-normal mt-1" data-i18n="faq.subtitle">پاسخ پرسش‌هایی که ممکن است پیش از فروش طلا داشته باشید.</p>
         </div>
-        <div class="grid gap-3">
-          <details class="faq-item"><summary data-i18n="faq.q1">چه نوع طلاهایی خریداری می‌شود؟</summary><div class="faq-answer" data-i18n="faq.a1">طلای دست دوم، طلای شکسته و طلای آب‌شده خریداری می‌شود. برای فروش نوع خاصی از طلا، لطفاً تماس بگیرید.</div></details>
-          <details class="faq-item"><summary data-i18n="faq.q2">مبلغ نهایی فروش چگونه مشخص می‌شود؟</summary><div class="faq-answer" data-i18n="faq.a2">مبلغ نهایی پس از جرم‌گیری طلا و کسر فنر و سنگ‌های تزئینی محصول و بررسی عیار طلا، در حضور شما و با توافق طرفین مشخص می‌شود.</div></details>
-          <details class="faq-item"><summary data-i18n="faq.q3">آیا وزن‌کشی و عیارسنجی در حضور من انجام می‌شود؟</summary><div class="faq-answer" data-i18n="faq.a3">بله، کسر فنر در صورت وجود، کسر سنگ‌های تزئینی و جرم‌گیری طلا که معمولاً با شعله آتش صورت می‌گیرد، در حضور شما و در محل معامله انجام می‌شود.</div></details>
-          <details class="faq-item"><summary data-i18n="faq.q4">شرایط پرداخت چگونه است؟</summary><div class="faq-answer" data-i18n="faq.a4">اگر سقف انتقال وجه با تلفن همراه در زمان معامله تکمیل نشده باشد، مبلغ همان زمان منتقل می‌شود. در غیر این صورت، واریز طبق روال بانکی در روز کاری بعد انجام می‌شود. برای مبالغ بالای دو میلیارد تومان، زمان‌بندی درج‌شده در بخش فرآیند معامله را در نظر بگیرید.</div></details>
-          <details class="faq-item"><summary data-i18n="faq.q5">آیا قیمت درج‌شده در سایت قطعی است؟</summary><div class="faq-answer" data-i18n="faq.a5">قیمت هر گرم طلای ۱۸ عیار برای خرید قطعی است؛ اما مبلغ نهایی پس از وزن‌کشی و عیارسنجی مشخص می‌شود.</div></details>
-          <details class="faq-item"><summary data-i18n="faq.q6">برای مراجعه حضوری چه کاری باید انجام دهم؟</summary><div class="faq-answer" data-i18n="faq.a6">برای هماهنگی و اطمینان از شرایط معامله، با شماره ۰۹۰۱۵۰۴۳۰۰۸ تماس بگیرید و سپس به نشانی درج‌شده در بخش تماس مراجعه کنید.</div></details>
+        <div id="faqList" class="grid gap-3">
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq.q1">چه نوع طلاهایی خریداری می‌شود؟</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq.a1">طلای دست دوم، طلای شکسته و طلای آب‌شده خریداری می‌شود. برای فروش نوع خاصی از طلا، لطفاً تماس بگیرید.</div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq.q2">مبلغ نهایی فروش چگونه مشخص می‌شود؟</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq.a2">مبلغ نهایی پس از جرم‌گیری طلا و کسر فنر و سنگ‌های تزئینی محصول و بررسی عیار طلا، در حضور شما و با توافق طرفین مشخص می‌شود.</div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq.q3">آیا وزن‌کشی و عیارسنجی در حضور من انجام می‌شود؟</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq.a3">بله، کسر فنر در صورت وجود، کسر سنگ‌های تزئینی و جرم‌گیری طلا که معمولاً با شعله آتش صورت می‌گیرد، در حضور شما و در محل معامله انجام می‌شود.</div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq.q4">شرایط پرداخت چگونه است؟</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq.a4">اگر سقف انتقال وجه با تلفن همراه در زمان معامله تکمیل نشده باشد، مبلغ همان زمان منتقل می‌شود. در غیر این صورت، واریز طبق روال بانکی در روز کاری بعد انجام می‌شود. برای مبالغ بالای دو میلیارد تومان، زمان‌بندی درج‌شده در بخش فرآیند معامله را در نظر بگیرید.</div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq.q5">آیا قیمت درج‌شده در سایت قطعی است؟</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq.a5">قیمت هر گرم طلای ۱۸ عیار برای خرید قطعی است؛ اما مبلغ نهایی پس از وزن‌کشی و عیارسنجی مشخص می‌شود.</div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq.q6">برای مراجعه حضوری چه کاری باید انجام دهم؟</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <div class="faq-answer" data-i18n="faq.a6">برای هماهنگی و اطمینان از شرایط معامله، با شماره ۰۹۰۱۵۰۴۳۰۰۸ تماس بگیرید و سپس به نشانی درج‌شده در بخش تماس مراجعه کنید.</div>
+          </details>
         </div>
       </div>
     </section>
@@ -351,7 +854,12 @@
 
   <noscript><div class="p-3 text-center text-xs">برای نمایش نرخ‌ها و استفاده از ماشین‌حساب، جاوااسکریپت مرورگر باید فعال باشد.</div></noscript>
   <div class="fixed bottom-0 inset-x-0 z-40 bg-transparent p-3 sm:hidden">
-    <a href="tel:09015043008" class="flex w-full items-center justify-center rounded-full border border-[#e7cfa0]/55 dark:border-[#f3d89c]/35 bg-gradient-to-r from-[#edd49c]/72 via-[#e2be76]/68 to-[#b8863b]/72 dark:from-[#b98d3a]/52 dark:via-[#9a6f28]/48 dark:to-[#6d4916]/55 px-5 py-3 text-sm font-bold text-[#261b08] dark:text-[#fff3d6] shadow-lg shadow-[#6b4a14]/20 backdrop-blur-xl transition hover:from-[#f3dca6]/82 hover:via-[#e8c682]/78 hover:to-[#c28e42]/82 dark:hover:from-[#c89a42]/62 dark:hover:via-[#aa7b2f]/58 dark:hover:to-[#7b531b]/65" data-i18n="mobile.call">همین حالا تماس بگیرید</a>
+    <a href="tel:09015043008" class="call-capsule-btn">
+      <span data-i18n="mobile.call">همین حالا تماس بگیرید</span>
+      <svg class="phone-icon-adaptive shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+    </a>
   </div>
 
   <script>
@@ -360,8 +868,8 @@
         brand: "آی‌طلا",
         tagline: "قیمت خرید را بررسی کنید، ارزش طلای خود را بسنجید و پیش از مراجعه با اطمینان تصمیم بگیرید.",
         hero: {
-          eyebrow: "خرید طلای دست‌دوم و آب‌شده",
-          title: "خرید طلای دست دوم در زاهدان با نرخ شفاف روز",
+          badge: "امن، شفاف و همیشه در دسترس",
+          titleHtml: '<span class="text-gold-600 dark:text-gold-400">آی‌طلا</span>؛ خرید طلای شما در زاهدان',
           primary: "محاسبه ارزش طلای من"
         },
         nav: {
@@ -372,15 +880,17 @@
           contact: "تماس"
         },
         price: {
+          buyLabel: "نرخ خرید",
           itala18k: "نرخ خرید طلای دست دوم ۱۸ عیار",
           italaMelted: "نرخ خرید طلای آب‌شده و شمش",
           unit: "تومان / گرم",
-          note: 'نرخ نمایش‌داده‌شده، پیشنهاد خرید هر گرم طلاست',
           loading: "در حال دریافت آخرین نرخ...",
           updated: "زمان دریافت نرخ از سامانه: ",
           fallback: "نرخ در دسترس نیست",
           unavailable: "نرخ در دسترس نیست",
-          na: "نرخ در دسترس نیست"
+          na: "نرخ در دسترس نیست",
+          onlineTitle: "نرخ آنلاین و در دسترس است",
+          offlineTitle: "نرخ در دسترس نیست"
         },
         calculator: {
           title: "محاسبه‌گر هوشمند ارزش طلا",
@@ -422,6 +932,8 @@
           daily: "روزانه",
           weekly: "هفتگی",
           monthly: "ماهانه",
+          minLabel: "کمترین",
+          maxLabel: "بیشترین",
           loading: "در حال دریافت اطلاعات نمودار...",
           empty: "در حال حاضر داده‌ای برای نمایش نمودار وجود ندارد.",
           libError: "کتابخانه نمودار بارگذاری نشد؛ لطفاً اتصال اینترنت را بررسی کنید.",
@@ -441,19 +953,17 @@
           q5: "آیا قیمت درج‌شده در سایت قطعی است؟",
           a5: "قیمت هر گرم طلای ۱۸ عیار برای خرید قطعی است؛ اما مبلغ نهایی پس از وزن‌کشی و عیارسنجی مشخص می‌شود.",
           q6: "برای مراجعه حضوری چه کاری باید انجام دهم؟",
-          a6: "برای هماهنگی و اطمینان از شرایط معامله، با شماره ۰۹۰۱۵۰۴۳۰۰۸ تماس بگیرید و سپس به نشانی درج‌شده در بخش ارتباط با ما مراجعه کنید."
+          a6: "برای هماهنگی و اطمینان از شرایط معامله، با شماره ۰۹۰۱۵۰۴۳۰۰۸ تماس بگیرید و سپس به نشانی درج‌شده در بخش تماس مراجعه کنید."
         },
         mobile: { call: "همین حالا تماس بگیرید" },
         process: {
           title: "فروش طلای شما چگونه انجام می‌شود؟",
           subtitle: "از استعلام اولیه تا بررسی طلا، توافق و دریافت وجه",
-          quickSteps: [
-            { num: "۱", icon: "📊", title: "مشاهده قیمت و استعلام", desc: "نرخ خرید را بررسی کنید، ارزش تقریبی طلای خود را محاسبه کنید و برای هماهنگی با آی‌طلا تماس بگیرید." },
-            { num: "۲", icon: "⚖️", title: "مراجعه و بررسی طلا", desc: "در محل معامله، وزن و عیار طلای شما در حضورتان بررسی می‌شود." }
-          ],
-          trustSteps: [
-            { num: "۳", icon: "🛡️", badge: "ثبت جزئیات معامله", title: "توافق نهایی و دریافت رسید کتبی", desc: "پس از بررسی طلا و توافق بر مبلغ نهایی، جزئیات معامله در رسید کتبی ثبت می‌شود." },
-            { num: "۴", icon: "💳", badge: "زمان‌بندی اعلام‌شده", title: "واریز وجه معامله", desc: "وجه معامله طبق زمان‌بندی اعلام‌شده و در روز کاری بانکی بعد از ثبت معامله به حساب شما واریز می‌شود." }
+          steps: [
+            { num: "۱", title: "مشاهده قیمت و استعلام", desc: "نرخ خرید را بررسی کنید، ارزش تقریبی طلای خود را محاسبه کنید و برای هماهنگی با آی‌طلا تماس بگیرید." },
+            { num: "۲", title: "مراجعه و بررسی طلا", desc: "در محل معامله، وزن و عیار طلای شما در حضورتان بررسی می‌شود." },
+            { num: "۳", title: "توافق نهایی و دریافت رسید کتبی", desc: "پس از بررسی طلا و توافق بر مبلغ نهایی، جزئیات معامله در رسید کتبی ثبت می‌شود." },
+            { num: "۴", title: "واریز وجه معامله", desc: "وجه معامله طبق زمان‌بندی اعلام‌شده و در روز کاری بانکی بعد از ثبت معامله به حساب شما واریز می‌شود." }
           ],
           paymentNote: "توجه: معاملات بالای ۲ میلیارد تومان، به دلیل سقف و ضوابط انتقال بانکی، در روز کاری (بانکی) بعد از معامله بین ساعت ۱۲:۵۰ تا ۱۳:۳۰ تسویه می‌شوند."
         },
@@ -474,8 +984,8 @@
         brand: "ITALA",
         tagline: "Check our buying rate, estimate your gold's value, and make an informed decision before visiting.",
         hero: {
-          eyebrow: "Pre-owned and melted gold buying",
-          title: "Sell your gold with a clear daily buying rate in Zahedan",
+          badge: "Safe, transparent, and always accessible",
+          titleHtml: '<span class="text-gold-600 dark:text-gold-400">ITALA</span>; Buy & sell gold in Zahedan',
           primary: "Calculate my gold's value"
         },
         nav: {
@@ -486,15 +996,17 @@
           contact: "Contact"
         },
         price: {
+          buyLabel: "Buying rate",
           itala18k: "18k pre-owned gold buying rate",
           italaMelted: "Melted gold & bullion buying rate",
           unit: "Toman / gram",
-          note: 'The displayed rate is the purchase offer per gram of gold.',
           loading: "Retrieving the latest rate...",
           updated: "Rate received from pricing service at: ",
           fallback: "Rate unavailable",
           unavailable: "Rate unavailable",
-          na: "Rate unavailable"
+          na: "Rate unavailable",
+          onlineTitle: "Live rate available",
+          offlineTitle: "Rate unavailable"
         },
         calculator: {
           title: "See your estimated payment before selling",
@@ -527,6 +1039,8 @@
           daily: "Daily",
           weekly: "Weekly",
           monthly: "Monthly",
+          minLabel: "Lowest",
+          maxLabel: "Highest",
           loading: "Loading chart data...",
           empty: "There is currently no chart data to display.",
           libError: "Chart library could not be loaded. Please check your connection.",
@@ -552,13 +1066,11 @@
         process: {
           title: "How does selling your gold work?",
           subtitle: "From the initial quote to inspection, agreement, and payment",
-          quickSteps: [
-            { num: "1", icon: "📊", title: "Check the rate and contact us", desc: "Review the buying rate, estimate your gold's value, and call ITALA to coordinate your visit." },
-            { num: "2", icon: "⚖️", title: "Visit and have your gold checked", desc: "Your gold's weight and purity are checked in your presence at the transaction location." }
-          ],
-          trustSteps: [
-            { num: "3", icon: "🛡️", badge: "Written transaction record", title: "Agree on the amount and receive a receipt", desc: "After inspection and agreement on the final amount, the transaction details are recorded in a written receipt." },
-            { num: "4", icon: "💳", badge: "Stated payment schedule", title: "Receive the payment", desc: "Payment is transferred according to the stated schedule, on the next banking business day after the transaction is recorded." }
+          steps: [
+            { num: "1", title: "Check the rate and contact us", desc: "Review the buying rate, estimate your gold's value, and call ITALA to coordinate your visit." },
+            { num: "2", title: "Visit and have your gold checked", desc: "Your gold's weight and purity are checked in your presence at the transaction location." },
+            { num: "3", title: "Agree on the amount and receive a receipt", desc: "After inspection and agreement on the final amount, the transaction details are recorded in a written receipt." },
+            { num: "4", title: "Receive the payment", desc: "Payment is transferred according to the stated schedule, on the next banking business day after the transaction is recorded." }
           ],
           paymentNote: "Note: Transactions above 2 billion Toman are settled on the next banking business day after the transaction between 12:50 and 13:30 due to banking transfer limits."
         },
@@ -578,13 +1090,12 @@
     };
 
     const API_BASE = "https://gold18kapi.sajadrahdar.workers.dev";
-    const ACTIVE_CAT_CLASSES = ["bg-gold-500", "text-[#211b0d]", "border-gold-500", "shadow-sm", "ring-2", "ring-gold-500/35", "font-bold"];
-    const INACTIVE_CAT_CLASSES = ["bg-[var(--bg)]", "text-[var(--fg)]", "border-[var(--border)]", "opacity-80", "hover:opacity-100", "hover:border-gold-400", "font-semibold"];
 
     let locale = localStorage.getItem("itala-locale") || "fa";
     const systemPrefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
     let theme = localStorage.getItem("itala-theme") || (systemPrefersDark ? "dark" : "light");
     let referencePrice = null; // API reference price in Toman per gram of 18k gold
+    let previousReferencePrice = null;
     let priceReceivedAt = null;
     let priceSourceStatus = "loading";
     let history = [];
@@ -613,6 +1124,11 @@
         .replace(/[٫٬،]/g, ".");
     }
 
+    function localizeDigits(str) {
+      if (locale !== "fa") return String(str);
+      return String(str).replace(/[0-9]/g, (d) => ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"][Number(d)]);
+    }
+
     function parseWeight(value) {
       const normalized = toEnglishDigits(value).replace(/\s/g, "").replace(/,/g, ".");
       return /^\d+(\.\d+)?$/.test(normalized) ? Number(normalized) : NaN;
@@ -622,8 +1138,21 @@
       document.querySelectorAll(".cat-btn").forEach((btn) => {
         const isActive = btn.dataset.cat === selectedCat;
         btn.setAttribute("aria-pressed", String(isActive));
-        btn.classList.remove(...ACTIVE_CAT_CLASSES, ...INACTIVE_CAT_CLASSES);
-        btn.classList.add(...(isActive ? ACTIVE_CAT_CLASSES : INACTIVE_CAT_CLASSES));
+      });
+    }
+
+    function initSingleOpenFaq() {
+      const items = Array.from(document.querySelectorAll("#faqList details.faq-item"));
+      items.forEach((item) => {
+        item.addEventListener("toggle", () => {
+          if (item.open) {
+            items.forEach((other) => {
+              if (other !== item && other.open) {
+                other.open = false;
+              }
+            });
+          }
+        });
       });
     }
 
@@ -640,6 +1169,10 @@
       const cTag = document.getElementById("competitorUnitTag");
       if (wTag) wTag.textContent = locale === "fa" ? "گرم" : "g";
       if (cTag) cTag.textContent = t.calculator.currency;
+      const minLbl = document.getElementById("chartMinLabel");
+      const maxLbl = document.getElementById("chartMaxLabel");
+      if (minLbl) minLbl.textContent = t.charts.minLabel;
+      if (maxLbl) maxLbl.textContent = t.charts.maxLabel;
 
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const val = getTranslation(t, el.dataset.i18n);
@@ -660,44 +1193,29 @@
       });
 
       const stepsEl = document.getElementById("steps");
-      const arrow = locale === "fa" ? "←" : "→";
-      stepsEl.innerHTML = `
-        <div class="grid gap-3.5 md:grid-cols-2">
-          ${t.process.quickSteps.map((s, idx) => `
-            <div class="relative rounded-2xl border card p-5 sm:p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-gold-500 text-white text-xs font-bold">${s.num}</span>
-                  <span class="text-base">${s.icon}</span>
-                </div>
-                <h3 class="font-bold text-sm sm:text-base mb-1.5">${s.title}</h3>
-                <p class="text-xs sm:text-sm muted leading-7">${s.desc}</p>
-              </div>
-              ${idx < t.process.quickSteps.length - 1 ? `<span class="hidden md:flex absolute top-1/2 -translate-y-1/2 ${locale === "fa" ? "-left-3" : "-right-3"} z-10 h-6 w-6 items-center justify-center rounded-full bg-[var(--bg)] border border-[var(--border)] text-xs text-gold-600 dark:text-gold-400 font-bold">${arrow}</span>` : ""}
+      const totalSteps = t.process.steps.length;
+      stepsEl.innerHTML = t.process.steps.map((s, idx) => {
+        const isLastTwo = idx >= 2;
+        const zIndex = totalSteps - idx;
+        return `
+          <div class="process-step-card process-reveal-item${isLastTwo ? " is-shimmer" : ""}" style="z-index:${zIndex};">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="step-gold-num">${s.num}</span>
+              <h3 class="font-bold text-sm sm:text-base text-[var(--fg)]">${s.title}</h3>
             </div>
-          `).join("")}
-        </div>
-        <div class="grid gap-3.5 md:grid-cols-2 pt-1">
-          ${t.process.trustSteps.map((s) => `
-            <div class="rounded-2xl border border-gold-400/70 dark:border-gold-500/50 bg-gradient-to-br from-gold-50/80 via-[var(--card)] to-[var(--card)] dark:from-gold-950/20 dark:via-[var(--card)] dark:to-[var(--card)] p-5 sm:p-6 shadow-sm transition">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <div class="flex items-center gap-2">
-                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-gold-500 text-white text-xs font-bold shadow-sm">${s.num}</span>
-                  <span class="text-lg">${s.icon}</span>
-                </div>
-                <span class="rounded-full bg-gold-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-gold-700 dark:text-gold-300">${s.badge}</span>
-              </div>
-              <h3 class="font-bold text-base sm:text-lg mb-1.5 text-gold-700 dark:text-gold-300">${s.title}</h3>
-              <p class="text-xs sm:text-sm leading-7 opacity-90">${s.desc}</p>
-            </div>
-          `).join("")}
-        </div>
-      `;
+            <p class="text-xs font-normal muted leading-6">${s.desc}</p>
+          </div>
+        `;
+      }).join("");
+      setupProcessScrollReveal();
 
       updatePrices();
       updatePriceStatus();
       if (chart) updateChart();
-      else if (!history.length) chartContainer.innerHTML = `<div class="chart-empty">${t.charts.empty}</div>`;
+      else {
+        updateChartExtrema([]);
+        if (!history.length) chartContainer.innerHTML = `<div class="chart-empty">${t.charts.empty}</div>`;
+      }
     }
 
     function applyTheme() {
@@ -714,10 +1232,47 @@
       return Number.isFinite(value) && value > 0 ? Math.round(value) : null;
     }
 
+    function getTrendChartSvg(direction) {
+      if (direction === "up") {
+        return `<svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="8" aria-hidden="true"><polyline points="1,10 6.5,5.5 11,8 18.5,2" /><polyline points="14.5,2 18.5,2 18.5,6" /></svg>`;
+      }
+      if (direction === "down") {
+        return `<svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="8" aria-hidden="true"><polyline points="1,2 6.5,6.5 11,4 18.5,10" /><polyline points="14.5,10 18.5,10 18.5,6" /></svg>`;
+      }
+      return "";
+    }
+
+    function renderTrendBadge(el, currentVal, prevVal) {
+      if (!el) return;
+      if (currentVal === null) {
+        el.className = "trend-badge is-flat";
+        el.textContent = localizeDigits("%0/00");
+        return;
+      }
+      let pct = 0;
+      if (prevVal !== null && prevVal > 0 && currentVal !== prevVal) {
+        pct = ((currentVal - prevVal) / prevVal) * 100;
+      }
+      const absFixed = Math.abs(pct).toFixed(2);
+      const formattedPct = localizeDigits(absFixed);
+      const labelText = locale === "fa" ? `%${formattedPct}` : `${formattedPct}%`;
+
+      if (pct > 0) {
+        el.className = "trend-badge is-up";
+        el.innerHTML = `<span>${labelText}</span>${getTrendChartSvg("up")}`;
+      } else if (pct < 0) {
+        el.className = "trend-badge is-down";
+        el.innerHTML = `<span>${labelText}</span>${getTrendChartSvg("down")}`;
+      } else {
+        el.className = "trend-badge is-flat";
+        el.textContent = labelText;
+      }
+    }
+
     function setRateDisplay(el, value) {
       const isAvailable = value !== null;
       const baseClasses = isAvailable
-        ? ["text-3xl", "sm:text-4xl", "font-bold", "text-gold-600", "dark:text-gold-400"]
+        ? ["price-rate-num"]
         : ["text-sm", "sm:text-base", "font-medium", "leading-7", "text-rose-500/75", "dark:text-rose-400/75"];
       el.className = baseClasses.join(" ");
       el.textContent = isAvailable ? fmt(value) : T[locale].price.na;
@@ -726,8 +1281,25 @@
     function updatePrices() {
       const p18 = getOfferRate("18k");
       const pM = getOfferRate("melted");
+      const prev18 = getOfferRate("18k", previousReferencePrice);
+      const prevM = getOfferRate("melted", previousReferencePrice);
+      const isLiveAvailable = priceSourceStatus === "live" && p18 !== null && pM !== null;
+
       setRateDisplay(document.getElementById("price18k"), p18);
       setRateDisplay(document.getElementById("priceMelted"), pM);
+      renderTrendBadge(document.getElementById("trend18k"), p18, prev18);
+      renderTrendBadge(document.getElementById("trendMelted"), pM, prevM);
+
+      const dotClass = isLiveAvailable ? "live-dot is-online" : "live-dot is-offline";
+      const dotTitle = isLiveAvailable ? T[locale].price.onlineTitle : T[locale].price.offlineTitle;
+      ["statusDot18k", "statusDotMelted"].forEach((id) => {
+        const dotEl = document.getElementById(id);
+        if (dotEl) {
+          dotEl.className = dotClass;
+          dotEl.title = dotTitle;
+          dotEl.setAttribute("aria-label", dotTitle);
+        }
+      });
     }
 
     function updatePriceStatus() {
@@ -808,6 +1380,26 @@
         .sort((a, b) => a.time.localeCompare(b.time));
     }
 
+    function updateChartExtrema(data) {
+      const minEl = document.getElementById("chartMinVal");
+      const maxEl = document.getElementById("chartMaxVal");
+      if (!minEl || !maxEl) return;
+      if (!Array.isArray(data) || !data.length) {
+        minEl.textContent = "—";
+        maxEl.textContent = "—";
+        return;
+      }
+      let minV = data[0].value;
+      let maxV = data[0].value;
+      for (const pt of data) {
+        if (pt.value < minV) minV = pt.value;
+        if (pt.value > maxV) maxV = pt.value;
+      }
+      const unit = locale === "fa" ? "تومان" : "Toman";
+      minEl.textContent = `${fmt(minV)} ${unit}`;
+      maxEl.textContent = `${fmt(maxV)} ${unit}`;
+    }
+
     function initChart() {
       if (chart) {
         chart.remove();
@@ -816,14 +1408,17 @@
       }
       chartContainer.innerHTML = "";
       if (!history.length) {
+        updateChartExtrema([]);
         chartContainer.innerHTML = `<div class="chart-empty">${T[locale].charts.empty}</div>`;
         return;
       }
       if (!historyPriceBasis) {
+        updateChartExtrema([]);
         chartContainer.innerHTML = `<div class="chart-empty">${T[locale].charts.basisUnknown}</div>`;
         return;
       }
       if (typeof LightweightCharts === "undefined") {
+        updateChartExtrema([]);
         chartContainer.innerHTML = `<div class="chart-empty">${T[locale].charts.libError}</div>`;
         return;
       }
@@ -861,6 +1456,7 @@
     function updateChart() {
       if (!historyPriceBasis) {
         if (chart) { chart.remove(); chart = null; series = null; }
+        updateChartExtrema([]);
         chartContainer.innerHTML = `<div class="chart-empty">${T[locale].charts.basisUnknown}</div>`;
         return;
       }
@@ -871,9 +1467,11 @@
           chart = null;
           series = null;
         }
+        updateChartExtrema([]);
         chartContainer.innerHTML = `<div class="chart-empty">${T[locale].charts.empty}</div>`;
         return;
       }
+      updateChartExtrema(data);
       if (!series || !chart) {
         initChart();
         return;
@@ -900,11 +1498,6 @@
         syncCategoryButtons();
       });
     });
-
-    function localizeDigits(str) {
-      if (locale !== "fa") return str;
-      return String(str).replace(/[0-9]/g, (d) => ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"][Number(d)]);
-    }
 
     function applyFormattedInput(inputEl, formatterFn) {
       const prevLen = inputEl.value.length;
@@ -1121,8 +1714,6 @@
       else if (mq.addListener) mq.addListener(onSystemThemeChange);
     }
 
-    // Retry short-lived network/edge failures. A failed request never reuses
-    // an old price: loadPrice() still clears the displayed rate after all attempts fail.
     async function fetchApi(url, timeoutMs = 10000, maxAttempts = 3) {
       let lastError = null;
 
@@ -1142,7 +1733,6 @@
             signal: controller.signal
           });
 
-          // Retry transient server/edge responses, but don't retry permanent 4xx errors.
           if (response.status < 500 && response.status !== 429) return response;
           lastError = new Error(`API HTTP ${response.status}`);
           if (attempt === maxAttempts) return response;
@@ -1183,6 +1773,9 @@
           throw new Error("Price API returned an invalid 18k reference price");
         }
 
+        if (referencePrice !== null && nextReference !== referencePrice) {
+          previousReferencePrice = referencePrice;
+        }
         referencePrice = nextReference;
         priceReceivedAt = item?.created_at
           ? new Date(Number(item.created_at) < 1e12 ? Number(item.created_at) * 1000 : Number(item.created_at))
@@ -1214,6 +1807,14 @@
         if (validRecords.length) {
           history = validRecords;
           historyPriceBasis = "reference18k";
+          if (previousReferencePrice === null && validRecords.length >= 2) {
+            const sorted = [...validRecords].sort((a, b) => a.timestamp - b.timestamp);
+            const prevPoint = sorted[sorted.length - 2]?.price;
+            const lastPoint = sorted[sorted.length - 1]?.price;
+            if (Number.isFinite(prevPoint) && prevPoint > 0 && prevPoint !== lastPoint) {
+              previousReferencePrice = prevPoint;
+            }
+          }
         } else {
           history = [];
           historyPriceBasis = null;
@@ -1229,7 +1830,65 @@
       }
     }
 
+    let processRevealObserver = null;
+    function setupProcessScrollReveal() {
+      const section = document.getElementById("process");
+      const paymentNote = document.getElementById("processPaymentNote");
+      const items = [
+        ...Array.from(document.querySelectorAll("#steps .process-reveal-item")),
+        ...(paymentNote ? [paymentNote] : [])
+      ];
+      if (!items.length) return;
+
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        items.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+
+      if (processRevealObserver) {
+        processRevealObserver.disconnect();
+        processRevealObserver = null;
+      }
+
+      const alreadyRevealed = section?.dataset.revealed === "true";
+      if (alreadyRevealed) {
+        items.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+
+      const triggerStagger = () => {
+        if (!section || section.dataset.revealed === "true") return;
+        section.dataset.revealed = "true";
+        items.forEach((el, idx) => {
+          window.setTimeout(() => {
+            el.classList.add("is-visible");
+          }, idx * 360);
+        });
+      };
+
+      if (!("IntersectionObserver" in window) || !section) {
+        triggerStagger();
+        return;
+      }
+
+      processRevealObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              triggerStagger();
+              processRevealObserver.disconnect();
+              processRevealObserver = null;
+              break;
+            }
+          }
+        },
+        { threshold: 0.16, rootMargin: "0px 0px -40px 0px" }
+      );
+      processRevealObserver.observe(section);
+    }
+
     async function load() {
+      initSingleOpenFaq();
       syncCategoryButtons();
       applyLocale();
       applyTheme();
